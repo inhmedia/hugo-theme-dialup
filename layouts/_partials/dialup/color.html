@@ -1,0 +1,41 @@
+{{- /* A badge colour as sRGB hex. A bare token name (web-navy, color-paper) is
+looked up in tokens.css, following var(--x) references; a CSS colour is used as
+given. oklch() and hex become hex; anything else is returned unchanged.
+
+  partial "dialup/color.html" "web-navy"   → "#000080"
+
+A port of resolveColor and toHex in the Astro theme's src/lib/color.ts. */ -}}
+{{- $tokens := partialCached "dialup/tokens.html" "tokens" -}}
+{{- $value := strings.TrimSpace (string .) -}}
+{{- $done := false -}}
+{{- range seq 6 -}}
+  {{- if not $done -}}
+    {{- $name := "" -}}
+    {{- with findRESubmatch `^var\(\s*--([\w-]+)\s*\)$` $value 1 -}}
+      {{- $name = index (index . 0) 1 -}}
+    {{- else -}}
+      {{- if findRE `(?i)^[a-z][\w-]*$` $value 1 }}{{ $name = strings.TrimPrefix "--" $value }}{{ end -}}
+    {{- end -}}
+    {{- if $name -}}
+      {{- with index $tokens $name -}}
+        {{- $value = . -}}
+      {{- else -}}
+        {{- errorf "Dialup: no colour token named --%s in assets/css/tokens.css" $name -}}
+      {{- end -}}
+    {{- else -}}
+      {{- $done = true -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $hex := $value -}}
+{{- if hasPrefix $value "#" -}}
+  {{- $hex = lower $value -}}
+{{- else -}}
+  {{- with findRESubmatch `(?i)^oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+)(?:deg)?\s*\)$` $value 1 -}}
+    {{- $m := index . 0 -}}
+    {{- $L := float (index $m 1) -}}
+    {{- if eq (index $m 2) "%" }}{{ $L = div $L 100.0 }}{{ end -}}
+    {{- $hex = partial "dialup/oklch-hex.html" (dict "L" $L "C" (float (index $m 3)) "H" (float (index $m 4))) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $hex -}}

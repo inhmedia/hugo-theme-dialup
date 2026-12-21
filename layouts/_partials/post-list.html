@@ -1,0 +1,7 @@
+{{- /* A list of posts: linked title, date and (when the post sets one) its
+description. */ -}}
+<ul class="index-list">
+{{- range . }}
+<li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if not .Date.IsZero }}{{ partial "date.html" (dict "date" .Date "class" "meta") }}{{ end }}{{ with .Description }}<p class="meta">{{ . }}</p>{{ end }}</li>
+{{- end }}
+</ul>

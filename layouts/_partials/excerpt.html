@@ -1,0 +1,44 @@
+{{- /* A plain-text excerpt from the first real paragraph of a page's Markdown,
+used as the description when the page doesn't set one. A port of excerpt() in
+the Astro theme's src/lib/excerpt.ts: code blocks are removed first, then
+headings, quotes, lists, tables, images and block HTML are skipped, Markdown
+marks and shortcodes are taken out, and the text is cut at a word at 155
+characters. Returns "" when there's no paragraph.
+
+  partial "excerpt.html" .RawContent */ -}}
+{{- $max := 155 -}}
+{{- $body := replaceRE "(?m)^(import|export)\\s.*$" "" (string .) -}}
+{{- $body = replaceRE "(?ms)^```.*?^```[^\\n]*$" "" $body -}}
+{{- $body = replaceRE "(?ms)^~~~.*?^~~~[^\\n]*$" "" $body -}}
+{{- /* A heading underlined with === or --- goes, with its underline. */ -}}
+{{- $body = replaceRE "(?m)^.+\\n(=+|-+)[ \\t]*$" "" $body -}}
+{{- $body = replaceRE `(?s)\{\{[<%].*?[%>]\}\}` "" $body -}}
+{{- $inline := `^</?(a|abbr|b|code|em|i|kbd|mark|q|s|small|span|strong|sub|sup)\b` -}}
+{{- $text := "" -}}
+{{- range split (replaceRE "\\n\\s*\\n" "\x1e" $body) "\x1e" -}}
+  {{- $block := strings.TrimSpace . -}}
+  {{- $skip := findRE "^(#|>|<|!\\[|\\||[-*+] |\\d+\\. |---|\\[[^\\]]+\\]:)" $block 1 -}}
+  {{- if and (not $text) $block (or (not $skip) (findRE $inline $block 1)) -}}
+    {{- $text = $block
+      | replaceRE "!\\[[^\\]]*\\]\\([^)]*\\)" ""
+      | replaceRE "\\[\\^[^\\]]+\\]" ""
+      | replaceRE "\\[([^\\]]+)\\]\\([^)]*\\)" "$1"
+      | replaceRE "\\[([^\\]]+)\\]\\[[^\\]]*\\]" "$1"
+      | replaceRE "</?[a-zA-Z][^>]*>" ""
+      | replaceRE "\\*\\*(\\S|\\S.*?\\S)\\*\\*" "$1"
+      | replaceRE "\\*(\\S|\\S.*?\\S)\\*" "$1"
+      | replaceRE "\\b__(\\S|\\S.*?\\S)__\\b" "$1"
+      | replaceRE "\\b_(\\S|\\S.*?\\S)_\\b" "$1"
+      | replaceRE "~~(\\S|\\S.*?\\S)~~" "$1"
+      | replaceRE "`" ""
+      | replaceRE "\\s+" " "
+      | strings.TrimSpace
+    -}}
+  {{- end -}}
+{{- end -}}
+{{- if gt (strings.RuneCount $text) $max -}}
+  {{- $cut := substr $text 0 (sub $max 1) -}}
+  {{- $cut = replaceRE " [^ ]*$" "" $cut 1 -}}
+  {{- $text = printf "%s…" (replaceRE "[,;:.\\s]+$" "" $cut) -}}
+{{- end -}}
+{{- return $text -}}

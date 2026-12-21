@@ -1,0 +1,16 @@
+{{- /* The aria-current value for a menu entry: "page" on the page itself,
+"true" on the pages under it (a post under Journal), "" elsewhere. Home only
+ever marks itself. */ -}}
+{{- $current := "" -}}
+{{- $page := .page -}}
+{{- $url := .entry.URL -}}
+{{- if ne $page.Kind "404" -}}
+  {{- if eq $page.RelPermalink $url -}}
+    {{- $current = "page" -}}
+  {{- else -}}
+    {{- $home := relURL "" -}}
+    {{- if and (ne $url $home) (hasSuffix $url "/") (hasPrefix $page.RelPermalink $url) }}{{ $current = "true" }}{{ end -}}
+    {{- with .entry.Page }}{{ if and (not .IsHome) (not $current) ($page.IsDescendant .) }}{{ $current = "true" }}{{ end }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $current -}}

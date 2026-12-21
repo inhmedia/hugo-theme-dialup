@@ -1,0 +1,596 @@
+/*
+  Dialup component styles: the <style> block of each Astro component and page
+  in the Astro theme, in one file. Astro scopes these blocks to their
+  component; here each rule leads with the component's own class instead, and
+  this file loads after global.css so that ties go to these rules, as they did
+  in the Astro build. Generated from the Astro source by tests/css.mjs, and
+  checked against it by the test suite: change the Astro theme, then
+  regenerate, rather than editing this file by hand.
+*/
+
+/* layouts/Base.astro */
+  main {
+    display: block;
+    padding-block: var(--space-lg) var(--space-2xl);
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+/* components/Masthead.astro */
+  .masthead {
+    padding-top: var(--space-md);
+  }
+
+  .masthead__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    line-height: var(--leading-tight);
+  }
+
+  .masthead__name a,
+  .masthead__name a:visited {
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .masthead__name a:hover {
+    text-decoration-line: underline;
+  }
+
+  .masthead__tagline {
+    margin: var(--space-3xs) 0 0;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  .masthead__nav {
+    margin-top: calc(var(--space-xs) - var(--space-3xs));
+    font-size: var(--text-sm);
+  }
+
+  .masthead__nav a {
+    display: inline-block;
+    padding-block: var(--space-3xs);
+  }
+
+  .masthead__nav a[aria-current='page'],
+  .masthead__nav a[aria-current='true'] {
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+
+  .masthead__nav a[aria-current='page'] {
+    text-decoration: none;
+  }
+
+  .masthead__rule {
+    margin: var(--space-xs) 0 0;
+  }
+
+/* components/Marquee.astro */
+  .marquee {
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+    font-size: var(--text-sm);
+  }
+
+  .marquee__inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding-block: var(--space-2xs);
+  }
+
+  .marquee__window {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .marquee__track {
+    display: flex;
+    gap: var(--space-xl);
+    width: max-content;
+    margin: 0;
+    padding: 0 0 0 100%;
+    list-style: none;
+    white-space: nowrap;
+    animation: marquee var(--marquee-duration) linear infinite;
+    /* Start part-way through, so the first item is already in view on load. */
+    animation-delay: calc(var(--marquee-duration) * -0.2);
+  }
+
+  .marquee__track time {
+    margin-inline-end: var(--space-2xs);
+    font-weight: 700;
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  /* Hover pauses in place. */
+  .marquee__window:hover .marquee__track {
+    animation-play-state: paused;
+  }
+
+  /* Keyboard focus or "Stop": no motion, everything readable as a list. */
+  .marquee:focus-within .marquee__track,
+  .marquee:has(.marquee__toggle input:checked) .marquee__track {
+    flex-wrap: wrap;
+    gap: var(--space-3xs) var(--space-lg);
+    width: auto;
+    padding: 0;
+    white-space: normal;
+    animation: none;
+  }
+
+  .marquee__toggle {
+    flex: none;
+    min-height: 1.75rem;
+    padding-block: 0;
+  }
+
+  @media (pointer: coarse) {
+    .marquee__toggle {
+      min-height: 2.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track {
+      flex-wrap: wrap;
+      gap: var(--space-3xs) var(--space-lg);
+      width: auto;
+      padding: 0;
+      white-space: normal;
+      animation: none;
+    }
+
+    .marquee__toggle {
+      display: none;
+    }
+  }
+
+/* components/Footer.astro */
+  .site-footer {
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  .site-footer > .rule {
+    margin: 0;
+  }
+
+  .site-footer__inner {
+    padding-block: var(--space-lg) var(--space-xl);
+  }
+
+  .site-footer__colophon {
+    margin: var(--space-md) 0 calc(var(--space-2xs) - var(--space-3xs));
+  }
+
+/* components/BadgeWall.astro */
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .badges li {
+    line-height: 0;
+  }
+
+/* components/Badge88x31.astro */
+  .badge {
+    display: inline-block;
+    flex: none;
+    width: 88px;
+    height: 31px;
+    line-height: 0;
+    vertical-align: middle;
+  }
+
+  .badge svg,
+  .badge img {
+    width: 88px;
+    height: 31px;
+    max-width: none;
+    image-rendering: pixelated;
+  }
+
+  a.badge:hover {
+    opacity: 0.85;
+  }
+
+/* components/LinkToMe.astro */
+  .link-to-me p {
+    font-size: var(--text-sm);
+  }
+
+  .link-to-me__code {
+    margin: var(--space-xs) 0;
+    padding: var(--space-2xs) var(--space-xs);
+    font-size: var(--text-sm);
+    line-height: 1.45;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--color-paper);
+    border: var(--bevel) solid;
+    border-color: var(--color-silver-lo) var(--color-silver-hi) var(--color-silver-hi) var(--color-silver-lo);
+  }
+
+  .link-to-me__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xs) var(--space-xs);
+  }
+
+  .link-to-me__actions .button {
+    min-width: 8.5em;
+  }
+
+/* components/Webring.astro */
+  .webring p {
+    font-size: var(--text-sm);
+  }
+
+  .webring__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Share the row evenly; if it ever has to wrap, rows still fill. */
+  .webring__nav li {
+    display: flex;
+    flex: 1 1 auto;
+  }
+
+  /* Tighter than the default button, so all three fit the sidebar on one row. */
+  .webring__nav .button {
+    flex: 1 1 auto;
+    padding-inline: var(--space-2xs);
+  }
+
+/* components/WhatsNew.astro */
+  .log {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .log__row {
+    display: grid;
+    gap: 0 var(--space-sm);
+    padding-block: var(--space-2xs);
+    border-top: var(--rule-hair) dotted var(--color-rule);
+  }
+
+  .log__row:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .log__date {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-muted);
+    white-space: nowrap;
+  }
+
+  .log__text {
+    margin: 0;
+    min-width: 0;
+  }
+
+  .log__text .stamp {
+    margin-inline-start: var(--space-2xs);
+    vertical-align: 0.1em;
+  }
+
+  @media (min-width: 34rem) {
+    .log__row {
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+      align-items: baseline;
+    }
+  }
+
+/* components/Breadcrumbs.astro */
+  /* The current page, greyed: it isn't a link. */
+  .crumbs li:last-child {
+    color: var(--color-muted);
+  }
+
+/* components/PrevNext.astro */
+  .prevnext {
+    max-width: var(--measure);
+    margin-top: var(--space-xl);
+    padding-top: var(--space-sm);
+    border-top: var(--rule-hair) solid var(--color-rule);
+  }
+
+  .prevnext ul {
+    display: grid;
+    gap: var(--space-sm);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .prevnext li {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3xs);
+    min-width: 0;
+  }
+
+  .prevnext__next {
+    text-align: end;
+  }
+
+  @media (min-width: 36rem) {
+    .prevnext ul {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .prevnext__next {
+      grid-column: 2;
+    }
+  }
+
+/* components/ProjectCard.astro */
+  .project-card {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2xs);
+    min-width: 0;
+  }
+
+  .project-card__title {
+    margin-top: var(--space-3xs);
+    font-size: var(--text-md);
+  }
+
+  .project-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs) var(--space-xs);
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  .project-card__tag {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .project-card__desc {
+    margin: 0;
+    font-size: var(--text-sm);
+  }
+
+/* components/ProjectImage.astro */
+  .project-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: var(--color-silver);
+    border: var(--rule-hair) solid var(--color-silver-lo);
+  }
+
+  .is-pixel {
+    image-rendering: pixelated;
+  }
+
+/* pages/index.astro */
+  .home-intro {
+    max-width: var(--measure);
+    margin-bottom: var(--space-xl);
+  }
+
+  .home-intro h1 {
+    margin-bottom: var(--space-sm);
+  }
+
+  .home-grid {
+    display: grid;
+    gap: var(--space-xl);
+  }
+
+  .home-main {
+    display: grid;
+    align-content: start;
+    gap: var(--space-xl);
+    min-width: 0;
+  }
+
+  .home-side {
+    display: grid;
+    align-content: start;
+    gap: var(--space-md);
+    min-width: 0;
+  }
+
+  @media (min-width: 56rem) {
+    .home-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, var(--sidebar));
+      align-items: start;
+    }
+  }
+
+  .elsewhere ul {
+    display: grid;
+    gap: var(--space-3xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm);
+  }
+
+  .elsewhere a {
+    overflow-wrap: anywhere;
+  }
+
+/* pages/about.astro */
+  .about {
+    margin-top: var(--space-md);
+  }
+
+/* pages/contact.astro */
+  .contact {
+    display: grid;
+    gap: var(--space-lg);
+    margin-top: var(--space-md);
+  }
+
+  .contact__card a {
+    font-size: var(--text-md);
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 56rem) {
+    .contact {
+      grid-template-columns: minmax(0, 1fr) minmax(0, var(--sidebar));
+      align-items: start;
+    }
+  }
+
+/* pages/links.astro */
+  .links section {
+    max-width: var(--measure);
+    margin-top: var(--space-xl);
+    scroll-margin-top: var(--space-md);
+  }
+
+  .links__toc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-3xs) var(--space-2xs);
+    padding: var(--space-xs) var(--space-sm);
+    font-size: var(--text-sm);
+    background: var(--color-silver);
+    border: var(--rule-hair) solid;
+    border-color: var(--color-silver-hi) var(--color-silver-lo) var(--color-silver-lo) var(--color-silver-hi);
+  }
+
+  .links__toc .sep-row {
+    flex: 1 1 12rem;
+    margin-block: calc(-1 * var(--space-3xs));
+  }
+
+  .links__intro {
+    margin-bottom: var(--space-sm);
+  }
+
+  .links__list {
+    display: grid;
+    gap: var(--space-sm);
+    margin: 0;
+    padding-inline-start: var(--space-md);
+    list-style: square;
+  }
+
+  .links__list li::marker {
+    color: var(--color-silver-lo);
+  }
+
+  /* Stays whole on the next line, and breaks only when it's wider than that. */
+  .links__host {
+    display: inline-block;
+    max-width: calc(100% - var(--space-2xs));
+    margin-inline-start: var(--space-2xs);
+    overflow-wrap: anywhere;
+  }
+
+  .links__list p {
+    margin: var(--space-3xs) 0 0;
+  }
+
+/* pages/new.astro */
+  .whats-new section {
+    max-width: var(--measure);
+  }
+
+  .whats-new section + section {
+    margin-top: var(--space-xl);
+  }
+
+/* pages/journal/index.astro */
+  .journal section {
+    max-width: var(--measure);
+  }
+
+  .journal section + section {
+    margin-top: var(--space-xl);
+  }
+
+/* pages/journal/[slug].astro */
+  .post__head {
+    max-width: var(--measure);
+    margin-bottom: var(--space-lg);
+  }
+
+  .post__head .meta {
+    margin-top: var(--space-xs);
+  }
+
+/* pages/projects/index.astro */
+  .project-grid {
+    display: grid;
+    gap: var(--space-xl) var(--space-lg);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 36rem) {
+    .project-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .project-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+/* pages/projects/[slug].astro */
+  .project__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs) var(--space-xs);
+    margin: var(--space-xs) 0 0;
+    color: var(--color-muted);
+  }
+
+  .project__meta .stamp {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .project__figure {
+    max-width: 40rem;
+    margin: var(--space-lg) 0;
+  }
+
+  .project__visit {
+    margin: 0 0 var(--space-lg);
+  }

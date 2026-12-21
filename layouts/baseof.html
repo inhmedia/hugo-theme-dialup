@@ -1,0 +1,18 @@
+{{- if not (i18n "home") -}}
+  {{- $lang := site.Language.Lang -}}
+  {{- warnidf "dialup-i18n" "Dialup has no wording for language %q, so its labels are blank. Copy the theme's i18n/en.toml to your site as i18n/%s.toml and translate it." $lang $lang -}}
+{{- end -}}
+<!DOCTYPE html>
+<html lang="{{ partial "compat/locale.html" . }}">
+<head>
+{{ partial "head.html" . }}
+</head>
+<body>
+<a class="skip-link button" href="#content">{{ i18n "skip" }}</a>
+{{ partial "masthead.html" . }}
+<main id="content" tabindex="-1">
+{{ block "main" . }}{{ end }}
+</main>
+{{ partial "footer.html" . }}
+</body>
+</html>

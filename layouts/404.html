@@ -1,0 +1,17 @@
+{{ define "main" -}}
+<div class="wrap not-found">
+<h1>{{ i18n "notFoundHeading" }}</h1>
+<p class="lede">{{ i18n "notFoundText" }}</p>
+<ul class="index-list">
+<li><a href="{{ relURL "" }}">{{ i18n "frontPage" }}</a>{{ i18n "frontPageNote" }}</li>
+{{- range slice (partial "data/projects-section.html" .) (partial "data/journal-section.html" .) }}
+{{- with site.GetPage (printf "/%s" .) }}{{ if .RegularPagesRecursive }}
+<li><a href="{{ .RelPermalink }}">{{ i18n (cond (eq .Section (partial "data/projects-section.html" .)) "myProjects" "theJournal") }}</a></li>
+{{- end }}{{ end }}
+{{- end }}
+{{- range where site.RegularPages "Layout" "links" }}
+<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+{{- end }}
+</ul>
+</div>
+{{- end }}

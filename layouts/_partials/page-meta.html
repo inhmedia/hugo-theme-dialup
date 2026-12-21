@@ -1,0 +1,74 @@
+{{- /* What a page is, for its title, description, structured data and link
+preview. Returns a map:
+
+  title        the page's title
+  description  from front matter, else the first paragraph, else the site's
+  noindex      true for the 404 page and pages with noindex: true
+  type         the schema.org page type; front matter schemaType overrides it
+  article      BlogPosting for a journal post, CreativeWork for a project
+  crumbs       a trail of name and url for posts and projects
+  image        the page's own image, if it has one
+  imageAlt     its text alternative */ -}}
+{{- $journal := partial "data/journal-section.html" . -}}
+{{- $projects := partial "data/projects-section.html" . -}}
+{{- $is404 := eq .Kind "404" -}}
+
+{{- $title := .Title | default site.Title -}}
+{{- if $is404 }}{{ $title = i18n "notFoundTitle" }}{{ end -}}
+
+{{- $description := "" -}}
+{{- with .Description -}}
+  {{- $description = . -}}
+{{- else -}}
+  {{- if $is404 -}}
+    {{- $description = i18n "notFoundDescription" -}}
+  {{- else -}}
+    {{- $description = partial "excerpt.html" .RawContent | default site.Params.description -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $isPost := and .IsPage (eq .Section $journal) -}}
+{{- $isProject := and .IsPage (eq .Section $projects) -}}
+
+{{- /* The page type: the page about the author is a ProfilePage. */ -}}
+{{- $type := "WebPage" -}}
+{{- if or .IsSection (in (slice "links" "new") .Layout) }}{{ $type = "CollectionPage" }}{{ end -}}
+{{- if eq .Layout "contact" }}{{ $type = "ContactPage" }}{{ end -}}
+{{- $profile := strings.Trim (partial "author.html" .).url "/" -}}
+{{- if and $profile (eq (strings.Trim .RelPermalink "/") (strings.Trim (relURL $profile) "/")) (not $is404) }}{{ $type = "ProfilePage" }}{{ end -}}
+{{- with .Params.schemaType }}{{ $type = . }}{{ end -}}
+
+{{- $article := false -}}
+{{- if $isPost -}}
+  {{- $modified := partial "updated.html" . -}}
+  {{- $article = dict "type" "BlogPosting" "published" .Date "modified" $modified "keywords" (partial "data/tags.html" .) -}}
+{{- else if $isProject -}}
+  {{- $article = dict "type" "CreativeWork" "year" .Params.year "keywords" (partial "data/tags.html" .) -}}
+{{- end -}}
+
+{{- $crumbs := slice -}}
+{{- if or $isPost $isProject -}}
+  {{- $crumbs = $crumbs | append (dict "name" (i18n "home") "url" site.Home.Permalink) -}}
+  {{- with .CurrentSection -}}
+    {{- $crumbs = $crumbs | append (dict "name" .LinkTitle "url" .Permalink) -}}
+  {{- end -}}
+  {{- $crumbs = $crumbs | append (dict "name" .Title "url" .Permalink) -}}
+{{- end -}}
+
+{{- $image := false -}}
+{{- with .Params.image -}}
+  {{- $image = $.Resources.Get . | default (resources.Get (strings.TrimPrefix "/" .)) -}}
+  {{- if not $image }}{{ errorf "Dialup: %s: no image %q beside the page or in assets/" $.File.Path . }}{{ end -}}
+  {{- if not $.Params.pixelArt }}{{ $image = partial "compat/upright.html" $image }}{{ end -}}
+{{- end -}}
+
+{{- return dict
+  "title" $title
+  "description" $description
+  "noindex" (or $is404 (.Params.noindex | default false))
+  "type" $type
+  "article" $article
+  "crumbs" $crumbs
+  "image" $image
+  "imageAlt" (.Params.imageAlt | default "")
+-}}

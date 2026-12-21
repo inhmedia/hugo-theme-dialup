@@ -1,0 +1,5 @@
+{{- /* An image's width and height, or an empty map for a format Hugo can't
+measure, such as SVG. */ -}}
+{{- $size := dict -}}
+{{- if in (slice "jpeg" "png" "gif" "webp" "bmp" "tiff") .MediaType.SubType }}{{ $size = dict "width" .Width "height" .Height }}{{ end -}}
+{{- return $size -}}

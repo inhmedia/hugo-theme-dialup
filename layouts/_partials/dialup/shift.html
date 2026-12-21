@@ -1,0 +1,44 @@
+{{- /* Lighten (positive delta) or darken (negative) a hex colour in OKLCH,
+keeping its hue. Derives a badge's bevel highlight and shadow from its fill.
+
+  partial "dialup/shift.html" (dict "hex" "#000080" "delta" 0.2)   → "#214fc2"
+
+A port of hexToOklch and shiftLightness in the Astro theme's src/lib/color.ts. */ -}}
+{{- $out := .hex -}}
+{{- if findRE `(?i)^#[0-9a-f]{3,6}$` .hex 1 -}}
+{{- $n := strings.TrimPrefix "#" .hex -}}
+{{- if eq (len $n) 3 }}{{ $n = delimit (apply (split $n "") "printf" "%s%s" "." ".") "" }}{{ end -}}
+{{- $lin := slice -}}
+{{- range slice 0 2 4 -}}
+  {{- $c := div (float (int (printf "0x%s" (substr $n . 2)))) 255.0 -}}
+  {{- if le $c 0.04045 }}{{ $c = div $c 12.92 }}{{ else }}{{ $c = math.Pow (div (add $c 0.055) 1.055) 2.4 }}{{ end -}}
+  {{- $lin = $lin | append $c -}}
+{{- end -}}
+{{- $r := index $lin 0 }}{{ $g := index $lin 1 }}{{ $b := index $lin 2 -}}
+{{- $cbrt := slice
+  (add (add (mul 0.4122214708 $r) (mul 0.5363325363 $g)) (mul 0.0514459929 $b))
+  (add (add (mul 0.2119034982 $r) (mul 0.6806995451 $g)) (mul 0.1073969566 $b))
+  (add (add (mul 0.0883024619 $r) (mul 0.2817188376 $g)) (mul 0.6299787005 $b))
+-}}
+{{- $lms := slice -}}
+{{- range $cbrt -}}
+  {{- /* Cube root: a power of 1/3, then one Newton step, so it lands where
+  JavaScript's Math.cbrt does instead of an ulp away. */ -}}
+  {{- $y := 0.0 -}}
+  {{- if gt . 0.0 -}}
+    {{- $y = math.Pow . (div 1.0 3.0) -}}
+    {{- $y = sub $y (div (sub (mul (mul $y $y) $y) .) (mul 3.0 (mul $y $y))) -}}
+  {{- end -}}
+  {{- $lms = $lms | append $y -}}
+{{- end -}}
+{{- $l := index $lms 0 }}{{ $m := index $lms 1 }}{{ $s := index $lms 2 -}}
+{{- $L := sub (add (mul 0.2104542553 $l) (mul 0.793617785 $m)) (mul 0.0040720468 $s) -}}
+{{- $A := add (sub (mul 1.9779984951 $l) (mul 2.428592205 $m)) (mul 0.4505937099 $s) -}}
+{{- $B := sub (add (mul 0.0259040371 $l) (mul 0.7827717662 $m)) (mul 0.808675766 $s) -}}
+{{- $C := math.Sqrt (add (mul $A $A) (mul $B $B)) -}}
+{{- $H := add (div (mul (math.Atan2 $B $A) 180.0) math.Pi) 360.0 -}}
+{{- if ge $H 360.0 }}{{ $H = sub $H 360.0 }}{{ end -}}
+{{- $next := math.Min 0.99 (math.Max 0.2 (add $L .delta)) -}}
+{{- $out = partial "dialup/oklch-hex.html" (dict "L" $next "C" $C "H" $H) -}}
+{{- end -}}
+{{- return $out -}}

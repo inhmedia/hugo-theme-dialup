@@ -1,0 +1,5 @@
+{{- /* What the journal is called: its section's link title ("Journal" in the
+demo, "Writing" on a site that keeps posts there), or the "journal" string. */ -}}
+{{- $name := i18n "journal" -}}
+{{- with site.GetPage (printf "/%s" (partial "data/journal-section.html" .)) }}{{ $name = .LinkTitle | default $name }}{{ end -}}
+{{- return $name -}}

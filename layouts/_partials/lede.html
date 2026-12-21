@@ -1,0 +1,4 @@
+{{- /* A list page's intro: its body, with the first paragraph set as the lede. */ -}}
+{{- with .Content -}}
+{{ replaceRE "^\\s*<p>" `<p class="lede">` . 1 | safeHTML }}
+{{ end -}}

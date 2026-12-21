@@ -1,0 +1,47 @@
+{{ define "main" }}
+{{- $journal := partial "data/journal-section.html" . -}}
+{{- $projects := partial "data/projects-section.html" . -}}
+{{- if and (eq .Section $projects) .Parent.IsHome -}}
+<div class="wrap">
+<h1>{{ .Params.heading | default .Title }}</h1>
+{{ partial "lede.html" . -}}
+{{ with partial "data/projects.html" . -}}
+<ul class="project-grid">
+{{- range $i, $p := . }}
+<li>{{ partial "project-card.html" (dict "page" $p "level" 2 "priority" (eq $i 0)) }}</li>
+{{- end }}
+</ul>
+{{ end -}}
+</div>
+{{- else -}}
+{{- $pages := .RegularPages.ByDate.Reverse -}}
+{{- if and (eq .Section $journal) .Parent.IsHome }}{{ $pages = partial "data/journal.html" . }}{{ end -}}
+<div class="wrap journal">
+<h1>{{ .Params.heading | default .Title }}</h1>
+{{ partial "lede.html" . -}}
+{{- if ne .Section $journal -}}
+{{- with .Sections -}}
+<ul class="index-list">
+{{- range . }}
+<li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Description }}<p class="meta">{{ . }}</p>{{ end }}</li>
+{{- end }}
+</ul>
+{{ end -}}
+{{- end -}}
+{{- /* Pages without a date come first, then the rest by year. */ -}}
+{{- $undated := slice -}}
+{{- $years := slice -}}
+{{- range $pages }}{{ if .Date.IsZero }}{{ $undated = $undated | append . }}{{ else }}{{ $years = $years | append .Date.Year }}{{ end }}{{ end -}}
+{{- with $undated }}{{ partial "post-list.html" . }}{{ end -}}
+{{- range uniq $years -}}
+{{- $year := . -}}
+{{- $these := slice -}}
+{{- range $pages }}{{ if eq .Date.Year $year }}{{ $these = $these | append . }}{{ end }}{{ end }}
+<section aria-labelledby="year-{{ $year }}">
+<h2 id="year-{{ $year }}" class="section-head">{{ $year }}</h2>
+{{ partial "post-list.html" $these }}
+</section>
+{{- end }}
+</div>
+{{- end }}
+{{ end }}

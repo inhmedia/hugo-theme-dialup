@@ -1,0 +1,17 @@
+{{ define "main" -}}
+{{- $email := (partial "author.html" .).email -}}
+<div class="wrap">
+<h1>{{ .Params.heading | default .Title }}</h1>
+<div class="contact">
+<div class="prose">
+{{ .Content }}
+</div>
+{{ with $email }}<div class="panel contact__card">
+<h2>{{ i18n "email" }}</h2>
+<p><a href="mailto:{{ . }}">{{ . }}</a></p>
+<p class="meta">{{ i18n "emailNote" }}</p>
+</div>
+{{ end -}}
+</div>
+</div>
+{{- end }}

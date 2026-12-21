@@ -1,0 +1,33 @@
+{{- /* Footer: the badge wall and a short colophon with "Last updated", the
+feeds and the theme credit (remove it with credit = false). */ -}}
+{{- $last := partial "data/last-updated.html" . -}}
+{{- $year := now.Year -}}
+{{- if $last }}{{ $year = $last.Year }}{{ end -}}
+{{- $author := partial "author.html" . -}}
+<footer class="site-footer">
+<div class="rule" aria-hidden="true"></div>
+<div class="wrap site-footer__inner">
+{{ partial "badge-wall.html" . -}}
+<p class="site-footer__colophon">
+{{- if $last }}{{ i18n "lastUpdated" }} {{ partial "date.html" (dict "date" $last "style" "long") }}. {{ end }}{{ i18n "colophon" -}}
+</p>
+<div class="sep-row sep-row--dots site-footer__links">
+<ul>
+<li>© {{ $year }} {{ with site.Params.organization }}{{ .name }}{{ else }}{{ $author.name }}{{ end }}</li>
+{{- with partial "pages/new.html" . }}
+<li><a href="{{ .RelPermalink }}">{{ i18n "whatsNew" }}</a></li>
+{{- end }}
+{{- with site.Home.OutputFormats.Get "rss" }}
+<li><a href="{{ .RelPermalink }}">{{ i18n "rss" }}</a></li>
+{{- end }}
+{{- with site.Home.OutputFormats.Get "llms" }}
+<li><a href="{{ .RelPermalink }}">llms.txt</a></li>
+{{- end }}
+<li><a href="{{ relURL "sitemap.xml" }}">{{ i18n "sitemap" }}</a></li>
+{{- if site.Params.credit }}
+<li><a href="https://pixelraider.com/themes/dialup/">Theme: Dialup by PixelRaider</a></li>
+{{- end }}
+</ul>
+</div>
+</div>
+</footer>

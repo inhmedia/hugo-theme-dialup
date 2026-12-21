@@ -1,0 +1,29 @@
+{{- /* Site masthead: name, tagline, a pipe-separated link row, an engraved
+rule and, if enabled, the What's new marquee. */ -}}
+<header class="masthead">
+<div class="wrap">
+<p class="masthead__name"><a href="{{ relURL "" }}" rel="home">{{ site.Title }}</a></p>
+{{ with site.Params.tagline }}<p class="masthead__tagline">{{ . }}</p>
+{{ end -}}
+{{- /* A pageRef with no page behind it has no address, so it's left out. */ -}}
+{{- $entries := slice -}}
+{{- range site.Menus.main -}}
+  {{- if .URL -}}
+    {{- $entries = $entries | append . -}}
+  {{- else -}}
+    {{- warnidf "dialup-menu" "Dialup: the menu entry %q points to %q, which isn't a page on this site, so it's left out." .Name .PageRef -}}
+  {{- end -}}
+{{- end -}}
+{{ with $entries -}}
+<nav class="masthead__nav sep-row" aria-label="{{ i18n "mainNav" }}">
+<ul>
+{{- range . }}
+<li><a href="{{ .URL }}"{{ with partial "nav-current.html" (dict "page" $ "entry" .) }} aria-current="{{ . }}"{{ end }}>{{ .Name }}</a></li>
+{{- end }}
+</ul>
+</nav>
+{{ end -}}
+</div>
+<div class="rule masthead__rule" aria-hidden="true"></div>
+{{ if site.Params.marquee.enabled }}{{ partial "marquee.html" . }}{{ end -}}
+</header>

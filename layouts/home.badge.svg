@@ -1,0 +1,8 @@
+{{- /* /88x31.svg: the site's own 88x31 button from params.ownBadge as a
+standalone file, for other sites to hotlink. */ -}}
+{{- with site.Params.ownBadge -}}
+{{- $b := partial "dialup/badge-config.html" (merge (dict "alt" site.Title) .) -}}
+{{- partialCached "dialup/badge-svg.html" (dict "badge" $b "standalone" true) (jsonify $b) "standalone" -}}
+{{- else -}}
+{{- warnidf "dialup-no-own-badge" "Dialup: the badge output needs params.ownBadge. Set it, or take \"badge\" out of [outputs]." -}}
+{{- end }}

@@ -1,0 +1,18 @@
+{{ define "main" -}}
+{{- /* The full What's new log, grouped by year. */ -}}
+{{- $updates := partial "data/updates.html" . -}}
+<div class="wrap whats-new">
+<h1>{{ .Params.heading | default .Title }}</h1>
+{{ partial "lede.html" . -}}
+{{- $years := slice -}}
+{{- range $updates }}{{ $years = $years | append (time.AsTime .date).Year }}{{ end -}}
+{{- range $i, $year := uniq $years -}}
+{{- $these := slice -}}
+{{- range $updates }}{{ if eq (time.AsTime .date).Year $year }}{{ $these = $these | append . }}{{ end }}{{ end }}
+<section aria-labelledby="log-{{ $year }}">
+<h2 id="log-{{ $year }}" class="section-head">{{ $year }}</h2>
+{{ partial "log.html" (dict "updates" $these "markNewest" (eq $i 0)) }}
+</section>
+{{- end }}
+</div>
+{{- end }}

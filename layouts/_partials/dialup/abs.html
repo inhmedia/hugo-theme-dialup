@@ -1,0 +1,4 @@
+{{- /* An absolute URL for a site path; full URLs are returned as given. */ -}}
+{{- $href := string . -}}
+{{- if not (findRE `(?i)^https?://` $href 1) }}{{ $href = absURL (strings.TrimPrefix "/" $href) }}{{ end -}}
+{{- return $href -}}

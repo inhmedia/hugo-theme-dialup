@@ -1,0 +1,27 @@
+{{- /* A project's image. Pixel art (pixelArt: true) is published as it is and
+scales with hard edges; photos and screenshots get a WebP srcset at 320, 640
+and 960 pixels and their own width.
+
+  partial "project-image.html" (dict "page" . "priority" true "sizes" "100vw") */ -}}
+{{- $page := .page -}}
+{{- with $page.Params.image -}}
+{{- $image := $page.Resources.Get . | default (resources.Get (strings.TrimPrefix "/" .)) -}}
+{{- if not $image }}{{ errorf "Dialup: %s: no image %q beside the page or in assets/" $page.File.Path . }}{{ end -}}
+{{- with $image -}}
+{{- $alt := $page.Params.imageAlt | default "" -}}
+{{- $loading := cond (default false $.priority) "eager" "lazy" -}}
+{{- $fetch := cond (default false $.priority) "high" "auto" -}}
+{{- if or $page.Params.pixelArt (eq .MediaType.SubType "svg") -}}
+<img src="{{ .RelPermalink }}" alt="{{ $alt }}" loading="{{ $loading }}" fetchpriority="{{ $fetch }}" decoding="async"{{ if ne .MediaType.SubType "svg" }} width="{{ .Width }}" height="{{ .Height }}"{{ end }} class="project-image{{ if $page.Params.pixelArt }} is-pixel{{ end }}">
+{{- else -}}
+  {{- $image := partial "compat/upright.html" . -}}
+  {{- $srcset := slice -}}
+  {{- range $w := slice 320 640 960 $image.Width -}}
+    {{- if le $w $image.Width -}}
+      {{- $srcset = $srcset | append (printf "%s %dw" ($image.Resize (printf "%dx webp q80" $w)).RelPermalink $w) -}}
+    {{- end -}}
+  {{- end -}}
+<img src="{{ ($image.Resize (printf "%dx webp q80" (math.Min 960 $image.Width | int))).RelPermalink }}" srcset="{{ delimit (uniq $srcset) ", " }}" sizes="{{ $.sizes | default "100vw" }}" alt="{{ $alt }}" loading="{{ $loading }}" fetchpriority="{{ $fetch }}" decoding="async" width="{{ $image.Width }}" height="{{ $image.Height }}" class="project-image">
+{{- end -}}
+{{- end -}}
+{{- end -}}

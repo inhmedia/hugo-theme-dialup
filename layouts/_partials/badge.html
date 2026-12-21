@@ -1,0 +1,21 @@
+{{- /* One 88x31 badge. Generated badges are crisp inline SVG drawn from config;
+set "image" to use your own GIF or PNG from static/ instead.
+
+  partial "badge.html" (dict "badge" (dict "label" "MADE WITH" "sublabel" "HUGO" "colors" (dict "bg" "web-navy" "fg" "web-yellow")))
+
+Pass "linked" false to show the badge without its link. */ -}}
+{{- $b := partial "dialup/badge-config.html" .badge -}}
+{{- $linked := cond (isset . "linked") .linked true -}}
+{{- $href := "" -}}
+{{- if and $linked $b.href }}{{ $href = partial "dialup/url.html" $b.href }}{{ end -}}
+{{- $inner := "" -}}
+{{- if $b.image -}}
+  {{- $inner = printf `<img src="%s" width="88" height="31" alt="%s" loading="lazy" decoding="async">` (partial "dialup/url.html" $b.image) ($b.alt | htmlEscape) -}}
+{{- else -}}
+  {{- $inner = partialCached "dialup/badge-svg.html" (dict "badge" $b "standalone" false) (jsonify $b) "inline" -}}
+{{- end -}}
+{{- if $href -}}
+<a class="badge" href="{{ $href }}">{{ $inner | safeHTML }}</a>
+{{- else -}}
+<span class="badge">{{ $inner | safeHTML }}</span>
+{{- end -}}

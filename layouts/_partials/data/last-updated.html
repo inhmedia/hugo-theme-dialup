@@ -1,0 +1,14 @@
+{{- /* "Last updated" for the whole site: the newest date across the What's new
+log and the journal, or false when there are neither. It moves when the
+content does, not on every rebuild. */ -}}
+{{- $last := false -}}
+{{- range partial "data/updates.html" . -}}
+  {{- $d := time.AsTime .date -}}
+  {{- if or (not $last) ($d.After $last) }}{{ $last = $d }}{{ end -}}
+{{- end -}}
+{{- range partial "data/journal.html" . -}}
+  {{- $d := .Date -}}
+  {{- if .Lastmod.After .Date }}{{ $d = .Lastmod }}{{ end -}}
+  {{- if and (not $d.IsZero) (or (not $last) ($d.After $last)) }}{{ $last = $d }}{{ end -}}
+{{- end -}}
+{{- return $last -}}

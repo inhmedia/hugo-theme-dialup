@@ -1,0 +1,59 @@
+{{- /* "Link to me": the site's own 88x31 button plus copy-paste HTML, which
+is how homepages earned their links. The button comes from params.ownBadge;
+without it, the box is hidden. The code points at /88x31.png when the site has
+assets/88x31.png, else at the generated /88x31.svg. */ -}}
+{{- with site.Params.ownBadge -}}
+{{- $b := partial "dialup/badge-config.html" . -}}
+{{- $alt := .alt | default site.Title -}}
+{{- $svg := "" -}}
+{{- with site.Home.OutputFormats.Get "badge" }}{{ $svg = .Permalink }}{{ end -}}
+{{- $src := "" -}}
+{{- if $b.image -}}
+  {{- $src = partial "dialup/abs.html" $b.image -}}
+{{- else -}}
+  {{- with resources.Get "88x31.png" -}}
+    {{- $src = .Permalink -}}
+  {{- else -}}
+    {{- $src = $svg -}}
+    {{- warnidf "dialup-no-png" "Dialup: no assets/88x31.png, so the Link to me code uses /88x31.svg. Some forums and old software only take PNG or GIF; the README says how to make one." -}}
+  {{- end -}}
+{{- end -}}
+{{- $snippet := printf `<a href="%s"><img src="%s" width="88" height="31" alt="%s"></a>` site.Home.Permalink $src (replace $alt `"` "&quot;") -}}
+<section class="panel link-to-me" aria-labelledby="link-to-me-heading">
+<h2 id="link-to-me-heading">{{ i18n "linkToMe" }}</h2>
+<p>{{ i18n "linkToMeText" }}</p>
+{{ partial "badge.html" (dict "badge" (merge . (dict "alt" $alt)) "linked" false) }}
+<pre class="link-to-me__code" id="link-to-me-code"><code>{{ $snippet }}</code></pre>
+<div class="link-to-me__actions">
+<button type="button" class="button" data-copy="link-to-me-code" hidden>{{ i18n "copyHTML" }}</button>
+{{ if and $svg (not $b.image) }}<span class="meta">{{ i18n "orUseSVG" (dict "href" $svg) | safeHTML }}</span>
+{{ end -}}
+</div>
+<p class="visually-hidden" aria-live="polite" data-copy-status></p>
+</section>
+<script type="module">
+// The button only appears when the clipboard is available.
+for (const button of document.querySelectorAll('[data-copy]')) {
+	const source = document.getElementById(button.dataset.copy ?? '');
+	const status = button.closest('section')?.querySelector('[data-copy-status]');
+	if (!source || !navigator.clipboard) continue;
+	const label = button.textContent;
+	button.hidden = false;
+	button.addEventListener('click', async () => {
+		try {
+			await navigator.clipboard.writeText(source.textContent ?? '');
+			button.textContent = {{ i18n "copied" | jsonify | safeJS }};
+			if (status) status.textContent = {{ i18n "copiedStatus" | jsonify | safeJS }};
+		} catch {
+			getSelection()?.selectAllChildren(source);
+			button.textContent = {{ i18n "selected" | jsonify | safeJS }};
+			if (status) status.textContent = {{ i18n "copyFailed" | jsonify | safeJS }};
+		}
+		setTimeout(() => {
+			button.textContent = label;
+			if (status) status.textContent = '';
+		}, 2500);
+	});
+}
+</script>
+{{ end -}}

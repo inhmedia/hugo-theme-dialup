@@ -1,0 +1,13 @@
+{{- /* One project in the grid: partial "project-card.html" (dict "page" . "level" 2 "priority" false) */ -}}
+{{- $h := printf "h%d" (.level | default 2) -}}
+{{- $priority := .priority | default false -}}
+{{- with .page -}}
+<article class="project-card">
+{{ partial "project-image.html" (dict "page" . "priority" $priority "sizes" "(min-width: 60rem) 20rem, (min-width: 36rem) 45vw, 100vw") }}
+{{ printf `<%s class="project-card__title">` $h | safeHTML }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ printf "</%s>" $h | safeHTML }}
+<p class="project-card__meta">{{ with .Params.year }}<span class="stamp">{{ . }}</span>{{ end }}{{ range partial "data/tags.html" . }}<span class="stamp project-card__tag">{{ . }}</span>{{ end }}</p>
+{{- with .Description }}
+<p class="project-card__desc">{{ . }}</p>
+{{- end }}
+</article>
+{{- end -}}

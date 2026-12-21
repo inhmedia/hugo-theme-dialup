@@ -1,0 +1,5 @@
+{{- /* Whether three linear sRGB channels are inside the gamut, with the same
+small tolerance as the Astro theme. */ -}}
+{{- $in := true -}}
+{{- range . }}{{ if or (lt . -0.0001) (gt . 1.0001) }}{{ $in = false }}{{ end }}{{ end -}}
+{{- return $in -}}

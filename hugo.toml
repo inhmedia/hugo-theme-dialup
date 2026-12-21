@@ -1,0 +1,36 @@
+# Defaults the theme gives every site that uses it. Hugo merges [params],
+# [menus] and [outputFormats] from here; everything else has to be in the
+# site's own config (see exampleSite/hugo.toml).
+
+[module.hugoVersion]
+  min = "0.147.6"
+
+# /llms.txt and /88x31.svg are extra outputs of the home page. A site turns
+# them on in its own [outputs] (see the README).
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+  permalinkable = false
+
+[outputFormats.badge]
+  mediaType = "image/svg+xml"
+  baseName = "88x31"
+  isPlainText = true
+  notAlternative = true
+  permalinkable = false
+
+[params]
+  # The journal: the first section listed here.
+  mainSections = ["journal"]
+  # The section that holds project pages.
+  projectsSection = "projects"
+  # How many What's new lines and journal posts the home page lists.
+  homeUpdateCount = 6
+  homePostCount = 4
+  credit = true
+
+  [params.marquee]
+    enabled = true
+    items = 3

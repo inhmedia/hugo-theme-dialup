@@ -1,0 +1,82 @@
+# Every fixed string in the theme. A site can change any of them by putting
+# the same key in its own i18n/en.toml; the rest keep these values.
+
+# Navigation and page furniture
+skip = "Skip to content"
+mainNav = "Main"
+breadcrumb = "Breadcrumb"
+home = "Home"
+whatsNew = "What’s new"
+newStamp = "New"
+stop = "Stop"
+badges = "Badges"
+
+# Footer
+lastUpdated = "Last updated"
+colophon = "Best viewed with any browser, at any size."
+rss = "RSS"
+sitemap = "Sitemap"
+
+# Home page
+fromTheJournal = "From the journal"
+allJournal = "All journal entries"
+rssFeed = "RSS feed"
+myProjects = "My projects"
+projectsWithPictures = "Projects, with pictures"
+fullLog = "The full log"
+homeSide = "About this homepage"
+elsewhere = "Elsewhere"
+email = "E-mail"
+journal = "Journal"
+
+# Link to me
+linkToMe = "Link to me"
+linkToMeText = "If you’d like to link here, this button is yours. Paste the code into your page."
+copyHTML = "Copy HTML"
+orUseSVG = "Or use the <a href=\"{{ .href }}\">SVG version</a>."
+copied = "Copied"
+copiedStatus = "HTML copied to the clipboard."
+selected = "Selected"
+copyFailed = "Copy failed, so the code is selected. Press Ctrl+C or Cmd+C."
+
+# Webring
+webring = "Webring"
+isPartOf = "is part of"
+ringPrevious = "Previous site"
+ringPrev = "Prev"
+ringRandom = "Random"
+ringNext = "Next"
+ringSite = "site"
+
+# Posts and projects
+posted = "Posted"
+updated = "Updated"
+filedUnder = "Filed under"
+moreJournal = "More from the journal"
+older = "Older"
+newer = "Newer"
+moreProjects = "More projects"
+previousProject = "Previous project"
+nextProject = "Next project"
+visitProject = "Visit the project"
+
+# Links and contact pages
+linkCategories = "Link categories"
+jumpTo = "Jump to:"
+emailNote = "Plain text is fine. Attachments are fine too, within reason."
+
+# The 404 page
+notFoundTitle = "Page not found"
+notFoundDescription = "This page isn’t here. It may have moved, or it may never have existed."
+notFoundHeading = "404: this page isn’t here"
+notFoundText = "It may have moved, or it may never have existed. Links rot; it happens to the best homepages. Try one of these instead:"
+frontPage = "The front page"
+frontPageNote = ", with everything that’s new"
+theJournal = "The journal"
+
+# Feed and llms.txt
+feedTitle = "{{ .site }}: {{ .journal }}"
+llmsHomepageBy = "A personal homepage by {{ .author }}."
+llmsPages = "Pages"
+llmsLinks = "Link categories"
+llmsOptional = "Optional"

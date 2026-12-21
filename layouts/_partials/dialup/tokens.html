@@ -1,0 +1,14 @@
+{{- /* Every --name: value; custom property in assets/css/tokens.css, as a map
+from name to value. Badge colours are token names, so tokens.css stays the one
+source of truth. Call it with partialCached. */ -}}
+{{- $tokens := dict -}}
+{{- with resources.Get "css/tokens.css" -}}
+  {{- $css := replaceRE `(?s)/\*.*?\*/` "" .Content -}}
+  {{- range findRESubmatch `--([\w-]+)\s*:\s*([^;]+);` $css -}}
+    {{- $name := index . 1 -}}
+    {{- if not (isset $tokens $name) -}}
+      {{- $tokens = merge $tokens (dict $name (strings.TrimSpace (index . 2))) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $tokens -}}

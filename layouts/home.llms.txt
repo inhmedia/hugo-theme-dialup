@@ -1,0 +1,50 @@
+{{- /* /llms.txt: a plain-text map of the site for AI crawlers and agents
+(https://llmstxt.org). Pages marked noindex are left out. A page's "llms"
+front matter is its note here; without one, its description is used. */ -}}
+{{- $author := partial "author.html" . -}}
+{{- $projects := where (partial "data/projects.html" .) "Params.noindex" "!=" true -}}
+{{- $posts := where (partial "data/journal.html" .) "Params.noindex" "!=" true -}}
+{{- $projectsPage := site.GetPage (printf "/%s" (partial "data/projects-section.html" .)) -}}
+{{- $journalPage := site.GetPage (printf "/%s" (partial "data/journal-section.html" .)) -}}
+{{- $links := false -}}
+{{- range where site.RegularPages "Layout" "links" }}{{ if not .Params.noindex }}{{ $links = . }}{{ end }}{{ end -}}
+# {{ site.Title }}
+
+> {{ site.Params.description }}
+
+{{ with site.Params.tagline }}{{ replaceRE `([^.!?…])$` "$1." . }} {{ end }}{{ i18n "llmsHomepageBy" (dict "author" $author.name) }}
+
+## {{ i18n "llmsPages" }}
+
+- [{{ i18n "home" }}]({{ site.Home.Permalink }}){{ with .Params.llms | default .Description }}: {{ . }}{{ end }}
+{{ range where site.Home.Pages.ByWeight "Params.noindex" "!=" true -}}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Params.llms | default .Description }}: {{ . }}{{ end }}
+{{ end -}}
+{{ with $projects }}
+## {{ with $projectsPage }}{{ .LinkTitle }}{{ else }}{{ i18n "myProjects" }}{{ end }}
+
+{{ range . -}}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Params.year }}: {{ . }}.{{ end }}{{ with .Description }} {{ . }}{{ end }}
+{{ end -}}
+{{ end -}}
+{{ with $posts }}
+## {{ with $journalPage }}{{ .LinkTitle }}{{ else }}{{ i18n "journal" }}{{ end }}
+
+{{ range . -}}
+- [{{ .Title }}]({{ .Permalink }}):{{ if not .Date.IsZero }} {{ .Date.Format "2006-01-02" }}.{{ end }}{{ with .Description | default (partial "excerpt.html" .RawContent) }} {{ . }}{{ end }}
+{{ end -}}
+{{ end -}}
+{{ $categories := (partial "compat/data.html" .).links -}}
+{{ if and $links $categories }}
+## {{ i18n "llmsLinks" }}
+
+{{ range $categories -}}
+- [{{ .title }}]({{ $links.Permalink }}#{{ .id }}){{ with .intro }}: {{ . }}{{ end }}
+{{ end -}}
+{{ end }}
+## {{ i18n "llmsOptional" }}
+
+{{ with site.Home.OutputFormats.Get "rss" -}}
+- [{{ i18n "rssFeed" }}]({{ .Permalink }})
+{{ end -}}
+- [{{ i18n "sitemap" }}]({{ absURL "sitemap.xml" }})

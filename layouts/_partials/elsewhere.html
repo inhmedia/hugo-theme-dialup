@@ -1,0 +1,22 @@
+{{- /* The Elsewhere box: e-mail, the feed and params.social profiles. The feed
+alone doesn't earn a box: the journal list links it already. */ -}}
+{{- $author := partial "author.html" . -}}
+{{- $rss := site.Home.OutputFormats.Get "rss" -}}
+{{- $social := slice -}}
+{{- range site.Params.social }}{{ if .url }}{{ $social = $social | append . }}{{ end }}{{ end -}}
+{{- if or $author.email $social -}}
+<section class="panel elsewhere" aria-labelledby="elsewhere">
+<h2 id="elsewhere">{{ i18n "elsewhere" }}</h2>
+<ul>
+{{- with $author.email }}
+<li>{{ i18n "email" }}: <a href="mailto:{{ . }}">{{ . }}</a></li>
+{{- end }}
+{{- with $rss }}
+<li>{{ partial "data/journal-name.html" . }}: <a href="{{ .RelPermalink }}">{{ i18n "rssFeed" }}</a></li>
+{{- end }}
+{{- range $social }}
+<li>{{ .label }}: <a href="{{ partial "dialup/url.html" .url }}">{{ (urls.Parse .url).Host | default (strings.TrimPrefix "mailto:" .url) }}</a></li>
+{{- end }}
+</ul>
+</section>
+{{ end -}}

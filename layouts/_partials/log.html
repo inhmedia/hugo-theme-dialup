@@ -1,0 +1,9 @@
+{{- /* A dated log of updates. Pass "markNewest" to stamp the first line New.
+
+  partial "log.html" (dict "updates" $updates "markNewest" true) */ -}}
+{{- $mark := .markNewest -}}
+<ol class="log">
+{{- range $i, $u := .updates }}
+<li class="log__row">{{ partial "date.html" (dict "date" $u.date "class" "log__date") }}<p class="log__text">{{ partial "inline-links.html" $u.text }}{{ if and $mark (eq $i 0) }}<span class="stamp stamp--new">{{ i18n "newStamp" }}</span>{{ end }}</p></li>
+{{- end }}
+</ol>

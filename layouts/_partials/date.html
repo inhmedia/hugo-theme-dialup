@@ -1,0 +1,8 @@
+{{- /* A date as a <time> element, in the site's language.
+
+  partial "date.html" (dict "date" .Date "style" "long" "class" "meta")
+
+"style" is "short" (Dec 12, 2026) or "long" (December 12, 2026). */ -}}
+{{- $t := time.AsTime .date -}}
+<time{{ with .class }} class="{{ . }}"{{ end }} datetime="{{ $t.Format "2006-01-02" }}">{{ $t | time.Format (cond (eq .style "long") ":date_long" ":date_medium") }}</time>
+{{- "" -}}

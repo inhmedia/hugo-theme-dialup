@@ -1,0 +1,2 @@
+{{- /* The feed's title: "{site}: {journal}", for example "Wren’s Bench: journal". */ -}}
+{{- return i18n "feedTitle" (dict "site" site.Title "journal" (lower (partial "data/journal-name.html" .))) -}}

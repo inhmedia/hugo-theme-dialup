@@ -1,0 +1,7 @@
+{{- /* A page's tags as a list, including when front matter has just one:
+tags: wood */ -}}
+{{- $tags := slice -}}
+{{- with .Params.tags -}}
+  {{- if reflect.IsSlice . }}{{ $tags = . }}{{ else }}{{ $tags = slice (string .) }}{{ end -}}
+{{- end -}}
+{{- return $tags -}}

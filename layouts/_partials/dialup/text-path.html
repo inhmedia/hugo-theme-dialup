@@ -1,0 +1,18 @@
+{{- /* SVG path data for a line of badge text with its top-left corner at
+(x, y). Each run of inked pixels becomes one rectangle.
+
+  partial "dialup/text-path.html" (dict "text" "RSS" "x" 6 "y" 13 "scale" 1) */ -}}
+{{- $glyphs := partialCached "dialup/glyphs.html" "glyphs" -}}
+{{- $scale := .scale | default 1 -}}
+{{- $y := .y -}}
+{{- $cursor := .x -}}
+{{- $d := "" -}}
+{{- range split .text "" -}}
+  {{- $g := index $glyphs . | default (index $glyphs "?") -}}
+  {{- range $g.runs -}}
+    {{- $w := mul .n $scale -}}
+    {{- $d = printf "%sM%d %dh%dv%dh-%dz" $d (add $cursor (mul .x $scale)) (add $y (mul .r $scale)) $w $scale $w -}}
+  {{- end -}}
+  {{- $cursor = add $cursor (mul (add $g.w 1) $scale) -}}
+{{- end -}}
+{{- return $d -}}

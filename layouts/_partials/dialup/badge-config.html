@@ -1,0 +1,29 @@
+{{- /* One badge's settings in a single shape, whether they come from site
+params (where Hugo lowercases keys: tagBg becomes tagbg), from a shortcode or
+from a partial call. Colours may sit in a "colors" map or at the top level.
+
+Returns a map with label, sublabel, tag, image, href, alt and colors (bg, fg,
+border, light, shade, tagbg, tagfg), each colour defaulting to a badge-* token. */ -}}
+{{- $in := dict -}}
+{{- range $key, $value := . }}{{ $in = merge $in (dict (lower $key) $value) }}{{ end -}}
+{{- $colors := dict "bg" "badge-bg" "fg" "badge-fg" "border" "badge-border" "tagbg" "badge-tag-bg" "tagfg" "badge-tag-fg" -}}
+{{- range $key, $value := $in.colors }}{{ $colors = merge $colors (dict (lower $key) $value) }}{{ end -}}
+{{- range $name := slice "bg" "fg" "border" "light" "shade" "tagbg" "tagfg" -}}
+  {{- with index $in $name }}{{ $colors = merge $colors (dict $name .) }}{{ end -}}
+{{- end -}}
+{{- $alt := $in.alt -}}
+{{- if not $alt -}}
+  {{- $parts := slice -}}
+  {{- with $in.label }}{{ $parts = $parts | append . }}{{ end -}}
+  {{- with $in.sublabel }}{{ $parts = $parts | append . }}{{ end -}}
+  {{- $alt = delimit $parts " " | strings.TrimSpace -}}
+{{- end -}}
+{{- return dict
+  "label" (upper ($in.label | default ""))
+  "sublabel" (upper ($in.sublabel | default ""))
+  "tag" (upper ($in.tag | default ""))
+  "image" ($in.image | default "")
+  "href" ($in.href | default "")
+  "alt" $alt
+  "colors" $colors
+-}}

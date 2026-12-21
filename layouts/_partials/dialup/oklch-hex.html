@@ -1,0 +1,30 @@
+{{- /* OKLCH (L 0–1, C, H in degrees) to sRGB hex. Out-of-gamut colours lose
+chroma, not hue: a 24-step search finds the most chroma that fits. A port of
+oklchToRgb in the Astro theme's src/lib/color.ts, step for step, so both
+builds round to the same hex. */ -}}
+{{- $rad := div (mul .H math.Pi) 180.0 -}}
+{{- $cos := math.Cos $rad -}}
+{{- $sin := math.Sin $rad -}}
+{{- $rgb := partial "dialup/oklab-rgb.html" (dict "L" .L "a" (mul .C $cos) "b" (mul .C $sin)) -}}
+{{- if not (partial "dialup/in-gamut.html" $rgb) -}}
+  {{- $lo := 0.0 -}}
+  {{- $hi := .C -}}
+  {{- range seq 24 -}}
+    {{- $mid := div (add $lo $hi) 2.0 -}}
+    {{- if partial "dialup/in-gamut.html" (partial "dialup/oklab-rgb.html" (dict "L" $.L "a" (mul $mid $cos) "b" (mul $mid $sin))) -}}
+      {{- $lo = $mid -}}
+    {{- else -}}
+      {{- $hi = $mid -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $rgb = partial "dialup/oklab-rgb.html" (dict "L" .L "a" (mul $lo $cos) "b" (mul $lo $sin)) -}}
+{{- end -}}
+{{- $hex := "#" -}}
+{{- range $rgb -}}
+  {{- $c := . -}}
+  {{- /* Linear light to sRGB gamma, clamped to 0–1. */ -}}
+  {{- if le $c 0.0031308 }}{{ $c = mul 12.92 $c }}{{ else }}{{ $c = sub (mul 1.055 (math.Pow $c (div 1.0 2.4))) 0.055 }}{{ end -}}
+  {{- $c = math.Min 1.0 (math.Max 0.0 $c) -}}
+  {{- $hex = printf "%s%02x" $hex (int (math.Round (mul $c 255.0))) -}}
+{{- end -}}
+{{- return $hex -}}

@@ -1,0 +1,24 @@
+{{- /* The webring box from params.webring. Hidden when it's unset or none of
+its addresses are filled in. */ -}}
+{{- with site.Params.webring -}}
+{{- if or .home .prev .random .next -}}
+<section class="panel webring" aria-labelledby="webring-heading">
+<h2 id="webring-heading">{{ i18n "webring" }}</h2>
+<p>
+{{- site.Title }} {{ i18n "isPartOf" }} {{ if .home }}<a href="{{ partial "dialup/url.html" .home }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}{{ with .blurb }}, {{ . }}{{ end }}.
+{{- /* */ -}}
+</p>
+<ul class="webring__nav">
+{{- with .prev }}
+<li><a class="button" href="{{ partial "dialup/url.html" . }}" aria-label="{{ i18n "ringPrevious" }}"><span aria-hidden="true">«</span> {{ i18n "ringPrev" }}</a></li>
+{{- end }}
+{{- with .random }}
+<li><a class="button" href="{{ partial "dialup/url.html" . }}">{{ i18n "ringRandom" }}<span class="visually-hidden"> {{ i18n "ringSite" }}</span></a></li>
+{{- end }}
+{{- with .next }}
+<li><a class="button" href="{{ partial "dialup/url.html" . }}">{{ i18n "ringNext" }}<span class="visually-hidden"> {{ i18n "ringSite" }}</span> <span aria-hidden="true">»</span></a></li>
+{{- end }}
+</ul>
+</section>
+{{ end -}}
+{{- end -}}

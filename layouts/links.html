@@ -1,0 +1,33 @@
+{{ define "main" -}}
+{{- /* Curated links from data/links.json: a list of categories, each with an
+id, a title, an optional intro and items with a title, a url and a note. */ -}}
+{{- $categories := (partial "compat/data.html" .).links -}}
+<div class="wrap links">
+<h1>{{ .Params.heading | default .Title }}</h1>
+{{ partial "lede.html" . -}}
+{{ with $categories -}}
+<nav class="links__toc" aria-label="{{ i18n "linkCategories" }}">
+<span class="meta">{{ i18n "jumpTo" }}</span>
+<div class="sep-row">
+<ul>
+{{- range . }}
+<li><a href="#{{ .id }}">{{ .title }}</a></li>
+{{- end }}
+</ul>
+</div>
+</nav>
+{{- range . }}
+<section id="{{ .id }}" aria-labelledby="{{ .id }}-heading">
+<h2 id="{{ .id }}-heading" class="section-head">{{ .title }}</h2>
+{{ with .intro }}<p class="meta links__intro">{{ . }}</p>
+{{ end -}}
+<ul class="links__list">
+{{- range .items }}
+<li><a href="{{ partial "dialup/url.html" .url }}">{{ .title }}</a>{{ with (urls.Parse .url).Host }}<span class="meta links__host">{{ strings.TrimPrefix "www." . }}</span>{{ end }}{{ with .note }}<p>{{ . }}</p>{{ end }}</li>
+{{- end }}
+</ul>
+</section>
+{{- end }}
+{{ end -}}
+</div>
+{{- end }}

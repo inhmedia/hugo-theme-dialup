@@ -1,0 +1,11 @@
+{{- /* One line of text with Markdown-style links, as in the What's new log:
+
+  Added the [bench supply](/projects/bench-supply/) to my projects.
+
+Everything but the links is escaped, and site paths work from a sub-folder.
+Returns safe HTML. */ -}}
+{{- $html := htmlEscape . -}}
+{{- range findRESubmatch `\[([^\]]+)\]\(([^)\s]+)\)` $html -}}
+  {{- $html = replace $html (index . 0) (printf `<a href="%s">%s</a>` (partial "dialup/url.html" (index . 2)) (index . 1)) -}}
+{{- end -}}
+{{- return safeHTML $html -}}

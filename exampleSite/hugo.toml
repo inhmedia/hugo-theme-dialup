@@ -1,0 +1,158 @@
+# Dialup example site. Copy this file to your site's root as a starting point:
+# the settings outside [params] and [menus] have to be in the site's own
+# config, because Hugo doesn't take them from a theme. To run the example from
+# inside the theme folder: hugo server --source exampleSite --themesDir ../..
+
+baseURL = "https://dialup.pixelraider.com/"
+title = "Wren’s Bench"
+theme = "dialup"
+
+# The theme writes robots.txt from its own template.
+enableRobotsTXT = true
+
+# No tag pages: tags are shown on posts and projects, not listed.
+disableKinds = ["taxonomy", "term"]
+
+# One feed at /rss.xml, llms.txt, and your button at /88x31.svg, all from the
+# home page. Leave "badge" out if you don't set params.ownBadge.
+[outputs]
+  home = ["html", "rss", "llms", "badge"]
+  section = ["html"]
+  page = ["html"]
+
+[outputFormats.rss]
+  baseName = "rss"
+
+[params]
+  # The language tag for <html lang> and sharing cards.
+  locale = "en-US"
+  tagline = "Old computers, brought back. Small web toys, built from scratch."
+  description = "The homepage of Wren Halvorsen: restoration notes on old computers, small web toys, a journal, and a page of links worth keeping."
+  # The journal is the first section listed here. Its posts feed RSS, the
+  # home page and "Last updated".
+  mainSections = ["journal"]
+  # The section holding your projects. Without one, project lists hide.
+  projectsSection = "projects"
+  # Lines of What's new and journal posts on the home page.
+  homeUpdateCount = 6
+  homePostCount = 4
+  # Set to false to remove "Theme: Dialup by PixelRaider" from the footer.
+  credit = true
+
+  [params.author]
+    name = "Wren Halvorsen"
+    # Shown on the contact page and in the sidebar. Leave it out to hide both.
+    email = "wren@example.com"
+    # The page about you. Defaults to /about/.
+    # url = "/about/"
+
+  # Publish as a group instead of a person.
+  # [params.organization]
+  #   name = "Example Club"
+  #   url = "https://example.com/"
+  #   logo = "/logo.png"
+
+  # Profiles shown in the sidebar and listed as sameAs in the structured data.
+  # [[params.social]]
+  #   label = "Mastodon"
+  #   url = "https://example.social/@you"
+
+  # The Open Graph image for pages without their own, a file in assets/.
+  [params.defaultImage]
+    src = "og-default.png"
+    alt = "Wren’s Bench, drawn in pixel letters, above a row of 88x31 badges."
+
+  # The What's new ticker under the masthead.
+  [params.marquee]
+    enabled = true
+    items = 3
+
+  # Your own 88x31 button: the "Link to me" box and /88x31.svg. Colours are
+  # token names from tokens.css. Put a PNG of it at assets/88x31.png.
+  [params.ownBadge]
+    tag = "WB"
+    label = "WREN’S BENCH"
+    sublabel = "OLD COMPUTERS"
+    [params.ownBadge.colors]
+      bg = "web-navy"
+      fg = "web-yellow"
+      tagBg = "web-yellow"
+      tagFg = "web-navy"
+
+  # The wall of buttons in the footer.
+  [[params.badges]]
+    label = "VIEWABLE WITH"
+    sublabel = "ANY BROWSER"
+    alt = "Viewable with any browser"
+    [params.badges.colors]
+      bg = "web-teal"
+      fg = "web-white"
+  [[params.badges]]
+    tag = "RSS"
+    label = "JOURNAL"
+    sublabel = "FEED"
+    href = "/rss.xml"
+    alt = "RSS feed for the journal"
+    [params.badges.colors]
+      tagBg = "web-maroon"
+      tagFg = "web-yellow"
+  [[params.badges]]
+    label = "MADE WITH"
+    sublabel = "HUGO"
+    href = "https://gohugo.io/"
+    alt = "Made with Hugo"
+    [params.badges.colors]
+      bg = "web-black"
+      fg = "web-white"
+  [[params.badges]]
+    label = "HAND-CODED"
+    sublabel = "HTML & CSS"
+    alt = "Hand-coded HTML and CSS"
+  [[params.badges]]
+    label = "NO COOKIES"
+    sublabel = "NO TRACKING"
+    alt = "No cookies, no tracking"
+    [params.badges.colors]
+      bg = "web-maroon"
+      fg = "web-white"
+  [[params.badges]]
+    # A ready-made button: any 88x31 GIF or PNG in static/badges/.
+    image = "/badges/bench-ring.png"
+    href = "https://example.com/"
+    alt = "The Bench Ring"
+
+  # Demo values: point these at your ring's addresses, or delete the block to
+  # hide the webring box.
+  [params.webring]
+    name = "The Bench Ring"
+    blurb = "a loop of homepages about repairing old machines"
+    home = "https://example.com/"
+    prev = "https://example.org/"
+    random = "https://example.com/"
+    next = "https://example.net/"
+
+[menus]
+  [[menus.main]]
+    name = "Home"
+    pageRef = "/"
+    weight = 10
+  [[menus.main]]
+    name = "About me"
+    pageRef = "/about"
+    weight = 20
+  [[menus.main]]
+    name = "Projects"
+    pageRef = "/projects"
+    weight = 30
+  [[menus.main]]
+    name = "Journal"
+    pageRef = "/journal"
+    weight = 40
+  [[menus.main]]
+    name = "Links"
+    pageRef = "/links"
+    weight = 50
+  [[menus.main]]
+    name = "Contact"
+    pageRef = "/contact"
+    weight = 60

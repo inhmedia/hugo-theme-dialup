@@ -1,0 +1,3 @@
+{{- /* Journal posts, newest first. */ -}}
+{{- $section := partial "data/journal-section.html" . -}}
+{{- return (where site.RegularPages "Section" $section).ByDate.Reverse -}}

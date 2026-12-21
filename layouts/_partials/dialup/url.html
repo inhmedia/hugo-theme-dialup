@@ -1,0 +1,7 @@
+{{- /* A site path as an href that works from a sub-folder; full URLs,
+protocol-relative URLs, mailto: and #fragments are returned as given. */ -}}
+{{- $href := string . -}}
+{{- if not (findRE `(?i)^([a-z][a-z\d+.-]*:|//|#)` $href 1) -}}
+  {{- $href = relURL (strings.TrimPrefix "/" $href) -}}
+{{- end -}}
+{{- return $href -}}

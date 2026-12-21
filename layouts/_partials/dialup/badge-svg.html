@@ -1,0 +1,68 @@
+{{- /* An 88x31 badge as SVG markup, drawn pixel by pixel from its config: a
+port of renderBadgeSvg in the Astro theme's src/lib/badge.ts. Both builds
+write the same bytes for the same badge.
+
+  partial "dialup/badge-svg.html" (dict "badge" $config "standalone" false)
+
+"badge" is the output of dialup/badge-config.html. Inline badges carry
+role="img", an aria-label and focusable="false"; a standalone file (the
+/88x31.svg output) gets xmlns and a <title> instead. Text too wide to fit
+logs a warning. Call it with partialCached, keyed on the config. */ -}}
+{{- $b := .badge -}}
+{{- $color := $b.colors -}}
+{{- $bg := partial "dialup/color.html" $color.bg -}}
+{{- $fg := partial "dialup/color.html" $color.fg -}}
+{{- $light := "" -}}
+{{- with $color.light }}{{ $light = partial "dialup/color.html" . }}{{ else }}{{ $light = partial "dialup/shift.html" (dict "hex" $bg "delta" 0.2) }}{{ end -}}
+{{- $shade := "" -}}
+{{- with $color.shade }}{{ $shade = partial "dialup/color.html" . }}{{ else }}{{ $shade = partial "dialup/shift.html" (dict "hex" $bg "delta" -0.2) }}{{ end -}}
+
+{{- /* 1px outline, the face, then a raised bevel: highlight on top and left,
+shadow on bottom and right. */ -}}
+{{- $shapes := printf `<path fill="%s" d="M0 0h88v31H0z"/><path fill="%s" d="M1 1h86v29H1z"/><path fill="%s" d="M1 1h86v1H2v28H1z"/><path fill="%s" d="M86 2h1v28H2v-1h84z"/>`
+  (partial "dialup/color.html" $color.border) $bg $light $shade
+-}}
+
+{{- $areaX := 3 -}}
+{{- with $b.tag -}}
+  {{- $measure := partial "dialup/measure.html" . -}}
+  {{- $tagWidth := math.Max (add $measure 6) 15 | int -}}
+  {{- $tx := add 3 (int (math.Floor (div (float (sub $tagWidth $measure)) 2.0))) -}}
+  {{- $shapes = printf `%s<path fill="%s" d="M3 3h%dv25H3z"/><path fill="%s" d="%s"/>`
+    $shapes (partial "dialup/color.html" $color.tagbg) $tagWidth
+    (partial "dialup/color.html" $color.tagfg) (partial "dialup/text-path.html" (dict "text" . "x" $tx "y" 13 "scale" 1))
+  -}}
+  {{- $areaX = add 3 (add $tagWidth 1) -}}
+{{- end -}}
+{{- $areaWidth := sub 85 $areaX -}}
+
+{{- $lines := slice -}}
+{{- if and $b.label $b.sublabel -}}
+  {{- $lines = slice (dict "text" $b.label "y" 9 "scale" 1) (dict "text" $b.sublabel "y" 17 "scale" 1) -}}
+{{- else if $b.label -}}
+  {{- /* A short single label is drawn at double size, like the chunky buttons of the era. */ -}}
+  {{- $scale := cond (le (mul (partial "dialup/measure.html" $b.label) 2) $areaWidth) 2 1 -}}
+  {{- $lines = slice (dict "text" $b.label "y" (int (math.Floor (div (float (sub 31 (mul 5 $scale))) 2.0))) "scale" $scale) -}}
+{{- end -}}
+
+{{- $text := "" -}}
+{{- range $lines -}}
+  {{- $width := mul (partial "dialup/measure.html" .text) .scale -}}
+  {{- if gt $width $areaWidth -}}
+    {{- warnidf "dialup-badge-too-wide" "Dialup: badge text %q is %dpx wide; %dpx fits. Shorten it." .text $width $areaWidth -}}
+  {{- end -}}
+  {{- $x := add $areaX (math.Max 0 (math.Floor (div (float (sub $areaWidth $width)) 2.0)) | int) -}}
+  {{- $text = printf "%s%s" $text (partial "dialup/text-path.html" (dict "text" .text "x" $x "y" .y "scale" .scale)) -}}
+{{- end -}}
+{{- with $text }}{{ $shapes = printf `%s<path fill="%s" d="%s"/>` $shapes $fg . }}{{ end -}}
+
+{{- $escape := dict "&" "&amp;" "<" "&lt;" ">" "&gt;" `"` "&quot;" -}}
+{{- $alt := $b.alt -}}
+{{- range $from := slice "&" "<" ">" `"` }}{{ $alt = replace $alt $from (index $escape $from) }}{{ end -}}
+{{- $svg := "" -}}
+{{- if .standalone -}}
+  {{- $svg = printf `<svg xmlns="http://www.w3.org/2000/svg" width="88" height="31" viewBox="0 0 88 31" shape-rendering="crispEdges"><title>%s</title>%s</svg>` $alt $shapes -}}
+{{- else -}}
+  {{- $svg = printf `<svg width="88" height="31" viewBox="0 0 88 31" shape-rendering="crispEdges" role="img" aria-label="%s" focusable="false">%s</svg>` $alt $shapes -}}
+{{- end -}}
+{{- return $svg -}}

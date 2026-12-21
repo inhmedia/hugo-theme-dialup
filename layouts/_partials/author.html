@@ -1,0 +1,17 @@
+{{- /* The site's author from params.author: a map with name, email, url (the
+page about them; /about/ unless set), sameAs (params.author.sameAs plus every
+params.social url) and schema: extra Person properties for the structured
+data, from data/person.json. (They live in a data file because Hugo lowercases
+keys in params, which would turn jobTitle into jobtitle.) */ -}}
+{{- $a := site.Params.author | default dict -}}
+{{- if not (reflect.IsMap $a) }}{{ $a = dict "name" $a }}{{ end -}}
+{{- $sameAs := slice -}}
+{{- range $a.sameAs }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+{{- range site.Params.social }}{{ with .url }}{{ $sameAs = $sameAs | append (cond (hasPrefix . "/") (partial "dialup/abs.html" .) .) }}{{ end }}{{ end -}}
+{{- return dict
+  "name" ($a.name | default site.Title)
+  "email" ($a.email | default "")
+  "url" ($a.url | default "/about/")
+  "sameAs" (uniq $sameAs)
+  "schema" ((partial "compat/data.html" .).person | default dict)
+-}}

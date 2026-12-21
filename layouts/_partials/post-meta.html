@@ -1,0 +1,14 @@
+{{- /* The line under a post's title: when it was posted and updated, and its
+tags. Empty for a post with neither. */ -}}
+{{- $parts := slice -}}
+{{- if not .Date.IsZero -}}
+  {{- $parts = $parts | append (printf "%s %s" (i18n "posted") (partial "date.html" (dict "date" .Date "style" "long"))) -}}
+  {{- with partial "updated.html" . }}{{ $parts = $parts | append (printf "%s %s" (i18n "updated") (partial "date.html" (dict "date" . "style" "long"))) }}{{ end -}}
+{{- end -}}
+{{- $filed := i18n "filedUnder" -}}
+{{- with partial "data/tags.html" . -}}
+  {{- if not $parts }}{{ $filed = strings.FirstUpper $filed }}{{ end -}}
+  {{- $parts = $parts | append (printf "%s %s" $filed (htmlEscape (delimit . ", "))) -}}
+{{- end -}}
+{{- with $parts }}<p class="meta">{{ delimit . " · " | safeHTML }}</p>
+{{ end -}}

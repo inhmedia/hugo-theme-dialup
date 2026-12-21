@@ -1,0 +1,6 @@
+{{- /* Fenced code as plain <pre tabindex="0"><code>, styled by global.css. Dialup doesn't
+colour syntax, the way hand-written pages didn't. The tabindex lets a keyboard scroll a long
+line. */ -}}
+<pre tabindex="0"><code{{ with .Type }} class="language-{{ . }}"{{ end }}>{{ .Inner }}
+</code></pre>
+{{- "" -}}

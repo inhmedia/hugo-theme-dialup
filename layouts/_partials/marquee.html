@@ -1,0 +1,25 @@
+{{- /* The What's new marquee: the newest updates scrolling right to left the
+way <marquee> did. It pauses under the pointer, stops and becomes a plain list
+when anything inside it has keyboard focus or "Stop" is checked, and never
+moves under prefers-reduced-motion. No JavaScript. Hidden without updates. */ -}}
+{{- $updates := first (site.Params.marquee.items | default 3) (partial "data/updates.html" .) -}}
+{{- if $updates -}}
+{{- /* Speed stays roughly constant whatever the length: about 0.2s per
+character, from 20 to 70 seconds. */ -}}
+{{- $length := 0 -}}
+{{- range $updates }}{{ $length = add $length (add (strings.RuneCount .text) 16) }}{{ end -}}
+{{- $duration := int (math.Min 70 (math.Max 20 (math.Round (mul $length 0.2)))) -}}
+<section class="marquee" aria-label="{{ i18n "whatsNew" }}">
+<div class="wrap marquee__inner">
+<span class="stamp stamp--new" aria-hidden="true">{{ i18n "newStamp" }}</span>
+<div class="marquee__window">
+<ul class="marquee__track" style="--marquee-duration: {{ $duration }}s">
+{{- range $updates }}
+<li>{{ partial "date.html" (dict "date" .date) }}<span>{{ partial "inline-links.html" .text }}</span></li>
+{{- end }}
+</ul>
+</div>
+<label class="button marquee__toggle"><input type="checkbox" class="visually-hidden">{{ i18n "stop" }}</label>
+</div>
+</section>
+{{ end -}}

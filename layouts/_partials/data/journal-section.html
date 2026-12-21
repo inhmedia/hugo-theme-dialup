@@ -1,0 +1,5 @@
+{{- /* The name of the section that holds the journal: the first of
+params.mainSections. Posts in it feed RSS, the home page and "Last updated". */ -}}
+{{- $name := "journal" -}}
+{{- with site.Params.mainSections }}{{ $name = index . 0 }}{{ end -}}
+{{- return $name -}}

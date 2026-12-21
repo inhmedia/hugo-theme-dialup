@@ -1,0 +1,20 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{ partial "seo.html" . }}
+<link rel="preload" href="{{ relURL "fonts/silkscreen-latin-400-normal.woff2" }}" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/svg+xml" href="{{ relURL "favicon.svg" }}">
+{{ with site.Home.OutputFormats.Get "rss" -}}
+<link rel="alternate" type="application/rss+xml" title="{{ partial "feed-title.html" . }}" href="{{ .RelPermalink }}">
+{{ end -}}
+<link rel="sitemap" href="{{ relURL "sitemap.xml" }}">
+{{ hugo.Generator }}
+{{- /* Component styles come last, so where one ties with a base rule the
+component wins, as it did when Astro scoped them. */ -}}
+{{- $sheets := slice -}}
+{{- range slice "fonts" "tokens" "global" "components" -}}
+  {{- $sheets = $sheets | append (resources.Get (printf "css/%s.css" .)) -}}
+{{- end -}}
+{{- with $sheets | resources.Concat "css/dialup.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}">
+{{- end }}
+{{- partial "hooks/head-end.html" . -}}

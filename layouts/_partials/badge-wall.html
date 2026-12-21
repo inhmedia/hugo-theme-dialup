@@ -1,0 +1,8 @@
+{{- /* The wall of 88x31 buttons in the footer, from params.badges. */ -}}
+{{- with site.Params.badges -}}
+<ul class="badges" aria-label="{{ i18n "badges" }}">
+{{- range . }}
+<li>{{ partial "badge.html" (dict "badge" .) }}</li>
+{{- end }}
+</ul>
+{{ end -}}

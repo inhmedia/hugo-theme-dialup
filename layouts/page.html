@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{- if eq .Section (partial "data/journal-section.html" .) -}}
+{{ partial "post.html" . }}
+{{- else if eq .Section (partial "data/projects-section.html" .) -}}
+{{ partial "project.html" . }}
+{{- else -}}
+<div class="wrap">
+<h1>{{ .Params.heading | default .Title }}</h1>
+<div class="prose about">
+{{ .Content }}
+</div>
+</div>
+{{- end }}
+{{ end }}

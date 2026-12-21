@@ -1,0 +1,6 @@
+{{- /* When a post was updated, or "" if that isn't on a later day than it was
+posted. Hugo fills in a lastmod for every page, and with enableGitInfo it is
+the time of the last commit. */ -}}
+{{- $updated := "" -}}
+{{- if gt (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }}{{ $updated = .Lastmod }}{{ end -}}
+{{- return $updated -}}

@@ -1,0 +1,4 @@
+{{- /* The page with the full What's new log (layout: new), or false. */ -}}
+{{- $found := false -}}
+{{- range where site.RegularPages "Layout" "new" }}{{ $found = . }}{{ end -}}
+{{- return $found -}}

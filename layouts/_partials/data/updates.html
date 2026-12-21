@@ -1,0 +1,22 @@
+{{- /* The What's new log, newest first, from data/updates.json: a list of
+entries with a date and a line of text, which may hold Markdown links. An
+entry dated in the future waits for the first build after that date, as a
+post does. */ -}}
+{{- $updates := slice -}}
+{{- with (partial "compat/data.html" .).updates -}}
+  {{- range . -}}
+    {{- $entry := . -}}
+    {{- if not .date -}}
+      {{- warnf "Dialup: data/updates.json: skipped an entry with no date: %q" (.text | default "") -}}
+    {{- else -}}
+      {{- with try (time.AsTime .date) -}}
+        {{- with .Err -}}
+          {{- errorf "Dialup: data/updates.json: %q isn't a date. Write it as 2026-12-31." (string $entry.date) -}}
+        {{- else -}}
+          {{- if not (.Value.After now) }}{{ $updates = $updates | append $entry }}{{ end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return sort $updates "date" "desc" -}}

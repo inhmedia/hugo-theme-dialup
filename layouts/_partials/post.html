@@ -1,0 +1,15 @@
+{{- /* One journal post: breadcrumbs, title, dates and tags, the body, and
+links to the older and newer posts. */ -}}
+<div class="wrap">
+{{ partial "crumbs.html" . -}}
+<article>
+<header class="post__head">
+<h1>{{ .Params.heading | default .Title }}</h1>
+{{ partial "post-meta.html" . -}}
+</header>
+<div class="prose">
+{{ .Content }}
+</div>
+</article>
+{{ partial "prevnext.html" (dict "page" . "list" (partial "data/journal.html" .) "label" (i18n "moreJournal") "prevLabel" (i18n "older") "nextLabel" (i18n "newer")) -}}
+</div>

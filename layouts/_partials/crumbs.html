@@ -1,0 +1,13 @@
+{{- /* The visible breadcrumb trail: Home, the section, this page. The JSON-LD
+version comes from seo.html. */ -}}
+{{- $m := partial "page-meta.html" . -}}
+{{- with $m.crumbs -}}
+{{- $last := sub (len .) 1 -}}
+<nav class="crumbs" aria-label="{{ i18n "breadcrumb" }}">
+<ol>
+{{- range $i, $crumb := . }}
+<li>{{ if eq $i $last }}<span aria-current="page">{{ $crumb.name }}</span>{{ else }}<a href="{{ (urls.Parse $crumb.url).Path }}">{{ $crumb.name }}</a>{{ end }}</li>
+{{- end }}
+</ol>
+</nav>
+{{ end -}}

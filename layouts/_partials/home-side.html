@@ -1,0 +1,6 @@
+{{- /* The home page's sidebar: Link to me, the webring and Elsewhere (e-mail,
+the feed and profiles). Empty when none of them has anything to show, and the
+home page then runs full width. */ -}}
+{{ partial "link-to-me.html" . }}
+{{ partial "webring.html" . }}
+{{ partial "elsewhere.html" . }}

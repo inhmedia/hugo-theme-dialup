@@ -1,0 +1,12 @@
+{{- /* OKLab to linear sRGB, as a slice of three channels (not clamped). */ -}}
+{{- $l := add (add .L (mul 0.3963377774 .a)) (mul 0.2158037573 .b) -}}
+{{- $m := sub (sub .L (mul 0.1055613458 .a)) (mul 0.0638541728 .b) -}}
+{{- $s := sub (sub .L (mul 0.0894841775 .a)) (mul 1.291485548 .b) -}}
+{{- $l = math.Pow $l 3 -}}
+{{- $m = math.Pow $m 3 -}}
+{{- $s = math.Pow $s 3 -}}
+{{- return slice
+  (add (sub (mul 4.0767416621 $l) (mul 3.3077115913 $m)) (mul 0.2309699292 $s))
+  (sub (add (mul -1.2684380046 $l) (mul 2.6097574011 $m)) (mul 0.3413193965 $s))
+  (add (sub (mul -0.0041960863 $l) (mul 0.7034186147 $m)) (mul 1.707614701 $s))
+-}}

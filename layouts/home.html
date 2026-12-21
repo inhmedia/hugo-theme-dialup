@@ -1,0 +1,58 @@
+{{ define "main" }}
+{{- $updates := first (site.Params.homeUpdateCount | default 6) (partial "data/updates.html" .) -}}
+{{- $posts := first (site.Params.homePostCount | default 4) (partial "data/journal.html" .) -}}
+{{- $projects := partial "data/projects.html" . -}}
+{{- $newPage := partial "pages/new.html" . -}}
+{{- $journalPage := site.GetPage (printf "/%s" (partial "data/journal-section.html" .)) -}}
+{{- $projectsPage := site.GetPage (printf "/%s" (partial "data/projects-section.html" .)) -}}
+{{- $rss := site.Home.OutputFormats.Get "rss" -}}
+{{- $side := trim (partial "home-side.html" .) " \n\t" -}}
+<div class="wrap">
+<div class="home-intro">
+<h1>{{ .Params.heading | default .Title | default site.Title }}</h1>
+{{ with .Content }}<div class="prose">
+{{ . }}
+</div>
+{{ end -}}
+</div>
+{{ if $side }}<div class="home-grid">
+<div class="home-main">
+{{- else }}<div class="home-main">
+{{- end }}
+{{ partial "hooks/home-before-whats-new.html" . -}}
+{{ if $updates -}}
+<section aria-labelledby="whats-new">
+<h2 id="whats-new" class="section-head">{{ i18n "whatsNew" }}</h2>
+{{ partial "log.html" (dict "updates" $updates "markNewest" true) }}
+{{ with $newPage }}<p class="more"><a href="{{ .RelPermalink }}">{{ i18n "fullLog" }}</a></p>
+{{ end -}}
+</section>
+{{ end -}}
+{{ if $posts -}}
+<section aria-labelledby="from-the-journal">
+<h2 id="from-the-journal" class="section-head">{{ i18n "fromTheJournal" }}</h2>
+{{ partial "post-list.html" $posts }}
+<p class="more">{{ with $journalPage }}<a href="{{ .RelPermalink }}">{{ i18n "allJournal" }}</a>{{ end }}{{ if and $journalPage $rss }}<span aria-hidden="true">·</span>{{ end }}{{ with $rss }}<a href="{{ .RelPermalink }}">{{ i18n "rssFeed" }}</a>{{ end }}</p>
+</section>
+{{ end -}}
+{{ if $projects -}}
+<section aria-labelledby="my-projects">
+<h2 id="my-projects" class="section-head">{{ i18n "myProjects" }}</h2>
+<ul class="index-list">
+{{- range $projects }}
+<li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Params.year }}<span class="meta">{{ . }}</span>{{ end }}{{ with .Description }}<p class="meta">{{ . }}</p>{{ end }}</li>
+{{- end }}
+</ul>
+{{ with $projectsPage }}<p class="more"><a href="{{ .RelPermalink }}">{{ i18n "projectsWithPictures" }}</a></p>
+{{ end -}}
+</section>
+{{ end -}}
+</div>
+{{- with $side }}
+<aside class="home-side" aria-label="{{ i18n "homeSide" }}">
+{{ . | safeHTML }}
+</aside>
+</div>
+{{- end }}
+</div>
+{{ end }}

@@ -1,0 +1,15 @@
+{{- /* Projects: newest year first, then by "order" (lowest first), then by
+title. */ -}}
+{{- $section := partial "data/projects-section.html" . -}}
+{{- $rows := slice -}}
+{{- range where site.RegularPages "Section" $section -}}
+  {{- /* A sortable key: years count down, order and title count up. */ -}}
+  {{- /* A range such as 2019-2021 counts as its last year. */ -}}
+  {{- $year := 0 -}}
+  {{- range last 1 (findRE `\d{4}` (string .Params.year)) }}{{ $year = int . }}{{ end -}}
+  {{- $order := int (.Params.order | default 0) -}}
+  {{- $rows = $rows | append (dict "key" (printf "%05d %06d %s" (sub 99999 $year) (add 500000 $order) (lower .Title)) "page" .) -}}
+{{- end -}}
+{{- $pages := slice -}}
+{{- range sort $rows "key" }}{{ $pages = $pages | append .page }}{{ end -}}
+{{- return $pages -}}

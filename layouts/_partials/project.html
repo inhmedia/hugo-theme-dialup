@@ -1,0 +1,21 @@
+{{- /* One project: breadcrumbs, picture, write-up, and links to its
+neighbours. */ -}}
+<div class="wrap">
+{{ partial "crumbs.html" . -}}
+<article class="project">
+<header class="project__head">
+<h1>{{ .Params.heading | default .Title }}</h1>
+<p class="project__meta">{{ with .Params.year }}<span class="stamp">{{ . }}</span>{{ end }}{{ range partial "data/tags.html" . }}<span class="stamp">{{ . }}</span>{{ end }}</p>
+</header>
+{{ with .Params.image }}<figure class="project__figure">
+{{ partial "project-image.html" (dict "page" $ "priority" true "sizes" "(min-width: 44rem) 40rem, 100vw") }}
+</figure>
+{{ end -}}
+{{ with .Params.link }}<p class="project__visit"><a class="button" href="{{ partial "dialup/url.html" . }}">{{ i18n "visitProject" }} <span aria-hidden="true">»</span></a></p>
+{{ end -}}
+<div class="prose">
+{{ .Content }}
+</div>
+</article>
+{{ partial "prevnext.html" (dict "page" . "list" (partial "data/projects.html" .) "label" (i18n "moreProjects") "prevLabel" (i18n "previousProject") "nextLabel" (i18n "nextProject")) -}}
+</div>

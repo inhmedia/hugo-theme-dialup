@@ -1,0 +1,25 @@
+{{- /* Older and newer links at the foot of a post or project, from its
+neighbours in a list sorted newest first.
+
+  partial "prevnext.html" (dict "page" . "list" $posts "label" "…" "prevLabel" "…" "nextLabel" "…") */ -}}
+{{- $page := .page -}}
+{{- $older := false -}}
+{{- $newer := false -}}
+{{- range $i, $p := .list -}}
+  {{- if eq $p.RelPermalink $page.RelPermalink -}}
+    {{- if lt (add $i 1) (len $.list) }}{{ $older = index $.list (add $i 1) }}{{ end -}}
+    {{- if gt $i 0 }}{{ $newer = index $.list (sub $i 1) }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- if or $older $newer -}}
+<nav class="prevnext" aria-label="{{ .label }}">
+<ul>
+{{- with $older }}
+<li class="prevnext__prev"><span class="meta">« {{ $.prevLabel }}</span> <a href="{{ .RelPermalink }}" rel="prev">{{ .Title }}</a></li>
+{{- end }}
+{{- with $newer }}
+<li class="prevnext__next"><span class="meta">{{ $.nextLabel }} »</span> <a href="{{ .RelPermalink }}" rel="next">{{ .Title }}</a></li>
+{{- end }}
+</ul>
+</nav>
+{{ end -}}

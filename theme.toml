@@ -1,0 +1,12 @@
+# Theme metadata for themes.gohugo.io.
+name = "Dialup"
+license = "MIT"
+description = "A personal homepage in the style of the hand-made web around 1999: a What's new log, a links page, 88x31 buttons drawn from config, a webring and a Link to me box, fast and accessible, with no build tools beyond Hugo."
+homepage = "https://pixelraider.com/themes/dialup/"
+tags = ["personal", "portfolio", "blog", "retro", "minimal", "responsive", "accessible", "seo"]
+features = ["88x31 buttons", "webring", "what's new log", "marquee", "links page", "projects", "RSS", "sitemap", "llms.txt", "JSON-LD", "Open Graph"]
+min_version = "0.147.6"
+
+[author]
+  name = "PixelRaider"
+  homepage = "https://pixelraider.com/"

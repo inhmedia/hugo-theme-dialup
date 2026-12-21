@@ -1,0 +1,26 @@
+{{- /* The feed at /rss.xml: every journal post, newest first. Posts marked
+noindex are left out. */ -}}
+{{- $posts := where (partial "data/journal.html" .) "Params.noindex" "!=" true -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" | safeHTML }}
+<rss version="2.0">
+<channel>
+<title>{{ partial "feed-title.html" . }}</title>
+<description>{{ site.Params.description }}</description>
+<link>{{ site.Home.Permalink }}</link>
+<language>{{ partial "compat/locale.html" . }}</language>
+{{- range $posts }}
+<item>
+<title>{{ .Title }}</title>
+<link>{{ .Permalink }}</link>
+<guid isPermaLink="true">{{ .Permalink }}</guid>
+<description>{{ .Description | default (partial "excerpt.html" .RawContent) }}</description>
+{{- if not .Date.IsZero }}
+<pubDate>{{ .Date.UTC.Format "Mon, 02 Jan 2006 15:04:05 GMT" }}</pubDate>
+{{- end }}
+{{- range partial "data/tags.html" . }}
+<category>{{ . }}</category>
+{{- end }}
+</item>
+{{- end }}
+</channel>
+</rss>

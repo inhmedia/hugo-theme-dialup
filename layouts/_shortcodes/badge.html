@@ -1,0 +1,16 @@
+{{- /* An 88x31 badge in a post, for example with label="SOLDER"
+bg="web-olive" fg="web-white" (the README has the full syntax).
+
+Parameters: tag, label, sublabel, image, href, alt, and the colours bg, fg,
+border, light, shade, tagBg and tagFg (token names from tokens.css, or CSS
+colours). linked=false shows a badge with an href without its link. */ -}}
+{{- $config := dict -}}
+{{- $linked := true -}}
+{{- range $key, $value := .Params -}}
+  {{- if eq (lower $key) "linked" -}}
+    {{- $linked = not (in (slice "false" "no" "0") (lower (string $value))) -}}
+  {{- else -}}
+    {{- $config = merge $config (dict $key $value) -}}
+  {{- end -}}
+{{- end -}}
+{{- partial "badge.html" (dict "badge" $config "linked" $linked) -}}

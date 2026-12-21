@@ -1,0 +1,12 @@
+{{- /* Width in design pixels of a line of badge text at scale 1, without the
+trailing blank column. Characters the face lacks count as "?". */ -}}
+{{- $glyphs := partialCached "dialup/glyphs.html" "glyphs" -}}
+{{- $w := 0 -}}
+{{- with . -}}
+  {{- range split . "" -}}
+    {{- $g := index $glyphs . | default (index $glyphs "?") -}}
+    {{- $w = add $w (add $g.w 1) -}}
+  {{- end -}}
+  {{- $w = sub $w 1 -}}
+{{- end -}}
+{{- return $w -}}

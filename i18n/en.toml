@@ -13,7 +13,7 @@ badges = "Badges"
 
 # Footer
 lastUpdated = "Last updated"
-colophon = "Best viewed with any browser, at any size."
+colophon = "This site works in any browser, at any size."
 rss = "RSS"
 sitemap = "Sitemap"
 
@@ -22,7 +22,7 @@ fromTheJournal = "From the journal"
 allJournal = "All journal entries"
 rssFeed = "RSS feed"
 myProjects = "My projects"
-projectsWithPictures = "Projects, with pictures"
+projectsWithPictures = "My projects, with pictures"
 fullLog = "The full log"
 homeSide = "About this homepage"
 elsewhere = "Elsewhere"
@@ -31,7 +31,7 @@ journal = "Journal"
 
 # Link to me
 linkToMe = "Link to me"
-linkToMeText = "If you’d like to link here, this button is yours. Paste the code into your page."
+linkToMeText = "To link to this site, paste this code into your page."
 copyHTML = "Copy HTML"
 orUseSVG = "Or use the <a href=\"{{ .href }}\">SVG version</a>."
 copied = "Copied"
@@ -63,15 +63,14 @@ visitProject = "Visit the project"
 # Links and contact pages
 linkCategories = "Link categories"
 jumpTo = "Jump to:"
-emailNote = "Plain text is fine. Attachments are fine too, within reason."
+emailNote = "Plain text is fine, and so are attachments, within reason."
 
 # The 404 page
 notFoundTitle = "Page not found"
-notFoundDescription = "This page isn’t here. It may have moved, or it may never have existed."
-notFoundHeading = "404: this page isn’t here"
-notFoundText = "It may have moved, or it may never have existed. Links rot; it happens to the best homepages. Try one of these instead:"
+notFoundDescription = "There is no page at this address. It may have moved, or the link may be wrong."
+notFoundHeading = "404: page not found"
+notFoundText = "It may have moved, or the link may be wrong. Try one of these instead:"
 frontPage = "The front page"
-frontPageNote = ", with everything that’s new"
 theJournal = "The journal"
 
 # Feed and llms.txt

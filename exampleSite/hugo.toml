@@ -26,8 +26,8 @@ disableKinds = ["taxonomy", "term"]
 [params]
   # The language tag for <html lang> and sharing cards.
   locale = "en-US"
-  tagline = "Old computers, brought back. Small web toys, built from scratch."
-  description = "The homepage of Wren Halvorsen: restoration notes on old computers, small web toys, a journal, and a page of links worth keeping."
+  tagline = "Repairing old computers and making small web toys"
+  description = "The homepage of Wren Halvorsen, with restoration notes on old computers, small web toys, a journal and a page of links."
   # The journal is the first section listed here. Its posts feed RSS, the
   # home page and "Last updated".
   mainSections = ["journal"]

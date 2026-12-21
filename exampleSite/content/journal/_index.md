@@ -1,8 +1,8 @@
 ---
 title: Journal
-description: "Notes from the workbench and the browser: repairs, web toys, and the occasional opinion."
+description: Notes on repairing old computers, building web toys and making web pages.
 llms: Notes and write-ups, newest first.
 weight: 30
 ---
 
-Notes from the workbench and the browser, newest first. There’s an [RSS feed](/rss.xml) if you’d like them delivered.
+Notes on repairs, web toys and making web pages, newest first. There’s also an [RSS feed](/rss.xml).

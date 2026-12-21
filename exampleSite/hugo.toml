@@ -3,7 +3,7 @@
 # config, because Hugo doesn't take them from a theme. To run the example from
 # inside the theme folder: hugo server --source exampleSite --themesDir ../..
 
-baseURL = "https://dialup.pixelraider.com/"
+baseURL = "https://wrensbench.example/"
 title = "Wren’s Bench"
 theme = "dialup"
 
